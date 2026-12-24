@@ -17,7 +17,7 @@ const { t, localize } = useI18n()
         <p
           class="inline-flex items-center gap-gutter-sm self-start rounded-full border border-outline-subtle bg-navy-surface px-3 py-1 font-label text-label-md"
         >
-          <span class="size-2 rounded-full bg-accent-blue" aria-hidden="true" />
+          <span class="size-2 rounded-full bg-ink-primary" aria-hidden="true" />
           {{ localize(profile.location) }} · {{ profile.languages }}
         </p>
 

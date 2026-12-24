@@ -43,8 +43,10 @@ Antes de dar un cambio por terminado: pruebas, `lint` y `build` sin errores.
   `design/` es solo referencia.
 - Usa los tokens (`text-ink-primary`, `p-gutter-md`, `text-title-lg`), no colores ni tamaños sueltos.
   En SVG, `fill-*` y `stroke-*`.
-- Los nombres `navy-*`, `accent-blue` y `dark-*` vienen de Stitch y no describen el color: la paleta
-  es beige y negro, y no hay modo oscuro.
+- Los nombres `navy-*` y `dark-*` vienen de Stitch y no describen el color: la paleta es beige y
+  negro, y no hay modo oscuro.
+- `ink-primary` es el negro de textos, trazos y bordes destacados; `dark-primary`, el fondo de los
+  controles rellenos, siempre con `dark-on-primary` encima.
 - Controles interactivos: utilidades `focus-ring` y `transition-state`.
 - Iconos: se registran en `components/ui/icons.ts` y se usan con `AppIcon`.
 - Tono visual sobrio: sin sombras marcadas, degradados ni animaciones en bucle.

@@ -10,7 +10,7 @@ withDefaults(
 const borders = {
   subtle: 'border-outline-subtle',
   default: 'border-outline',
-  strong: 'border-accent-blue',
+  strong: 'border-ink-primary',
 }
 </script>
 

@@ -6,9 +6,7 @@
   /* Superficies */
   --color-navy-base: #efe6d8;
   --color-navy-surface: #e5d9c7;
-  --color-dark-surface: #efe6d8;
   --color-dark-surface-container-low: #f6f0e6;
-  --color-dark-surface-container: #e5d9c7;
   --color-dark-surface-container-high: #dacbb5;
 
   /* Texto */
@@ -16,7 +14,6 @@
   --color-ink-secondary: #4a463f;
 
   /* Acentos */
-  --color-accent-blue: #141413;
   --color-accent-sky: #3a3834;
   --color-dark-primary: #141413;
   --color-dark-on-primary: #f6f0e6;
