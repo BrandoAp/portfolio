@@ -13,6 +13,9 @@ import skipFormatting from 'eslint-config-prettier/flat'
 // configureVueProject({ scriptLangs: ['ts', 'tsx'] })
 // More info at https://github.com/vuejs/eslint-config-typescript/#advanced-setup
 
+/** Extensiones con código que revisa ESLint. */
+const codeFiles = '*.{vue,ts,mts,tsx}'
+
 const srcDir = fileURLToPath(new URL('./src', import.meta.url))
 
 /** Por qué no se admite la importación, o nada si es correcta. Rutas relativas a src/, en partes. */
@@ -68,7 +71,7 @@ const layerBoundaries: Rule.RuleModule = {
 export default defineConfigWithVueTs(
   {
     name: 'app/files-to-lint',
-    files: ['**/*.{vue,ts,mts,tsx}'],
+    files: [`**/${codeFiles}`],
   },
 
   globalIgnores(['**/dist/**', '**/dist-ssr/**', '**/coverage/**', 'design/**']),
@@ -98,7 +101,7 @@ export default defineConfigWithVueTs(
   // Las dependencias van en un solo sentido: views → features → components.
   {
     name: 'app/layer-boundaries',
-    files: ['src/{components,features}/**/*.{ts,vue}'],
+    files: [`src/{components,features}/**/${codeFiles}`],
     plugins: { app: { rules: { 'layer-boundaries': layerBoundaries } } },
     rules: { 'app/layer-boundaries': 'error' },
   },
