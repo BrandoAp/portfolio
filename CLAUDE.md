@@ -13,7 +13,7 @@ npx vitest run src/i18n/useI18n.spec.ts       # un solo archivo
 npm run type-check
 npm run lint                                  # oxlint + eslint; modifica archivos (--fix)
 npm run format                                # prettier sobre src/
-npm run build                                 # type-check + build
+npm run build                                 # type-check + build + HTML estático
 ```
 
 Antes de dar un cambio por terminado: pruebas, `lint` y `build` sin errores.
@@ -29,7 +29,10 @@ Antes de dar un cambio por terminado: pruebas, `lint` y `build` sin errores.
 - **Nada de texto visible fijo en los componentes**, incluidos `aria-label` y `alt`. Excepción:
   nombres propios (GitHub, Claude Code).
 - **`useI18n()`** es un composable propio con estado compartido, no la librería `vue-i18n`.
-- **Rutas y menú:** una página nueva necesita su nombre en `RouteName` (`router/routes.ts`); el menú
+- **HTML estático:** el build genera cada página con `scripts/prerender.mjs` y `entry-server.ts`. Los
+  componentes se ejecutan también en Node: nada de `window` ni `document` durante el `setup`.
+- **Rutas y menú:** una página nueva necesita su nombre en `RouteName` y su ruta en `pages`
+  (`router/routes.ts`), y su título y descripción en `pages` de `i18n/`; el menú
   sale de `config/navigation.ts`. Las URL y anclas están en español (`/acerca`, `#servicios`).
 
 ## Estilos

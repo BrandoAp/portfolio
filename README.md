@@ -26,6 +26,7 @@ src/
   types/       Forma que debe tener cada contenido
   config/      Menú de navegación
   router/      Páginas y sus direcciones
+  seo/         Etiquetas para buscadores y redes sociales
   views/       Páginas: solo ordenan secciones
   features/    Secciones, agrupadas por página, con su lógica y sus pruebas
   components/  ui/ (piezas genéricas) y layout/ (cabecera, pie)
@@ -87,13 +88,27 @@ si falta uno, o falta un campo obligatorio, `npm run build` lo señala.
 ## Cómo agregar una página
 
 1. Crea la vista en `src/views/`.
-2. Añade su nombre a `RouteName` y su ruta en `src/router/routes.ts`.
-3. Si va en el menú, añádela a `src/config/navigation.ts`.
+2. Añade su nombre a `RouteName` y su ruta a `pages` en `src/router/routes.ts`.
+3. Añade su título y descripción a `pages` en `src/i18n/es.ts` y `en.ts`.
+4. Si va en el menú, añádela a `src/config/navigation.ts`.
+
+El HTML estático y el sitemap se generan solos a partir de `pages`.
+
+## Buscadores y redes sociales
+
+`npm run build` genera el HTML en español de cada página (`scripts/prerender.mjs`), con su título,
+descripción, URL canónica e imagen para compartir, además de `sitemap.xml`, `robots.txt` y
+`404.html`. El código de las páginas también se ejecuta en Node.js: usa `window` y `document` solo
+en eventos, `onMounted` o efectos con `flush: 'post'`.
+
+- **Cambio de dominio:** edita `SITE_URL` en `src/config/site.ts`.
+- **Imagen para compartir:** edita `scripts/social-image.html`, captúrala a 1200 × 630 y guárdala
+  en `public/og.png`.
 
 ## Publicación en Vercel
 
-`vercel.json` ya define la compilación, la caché y la redirección de rutas a `index.html`, para que
-`/proyectos` funcione al abrirla directamente. No hacen falta variables de entorno.
+`vercel.json` ya define la compilación, la caché y las direcciones sin `.html`. Las que no existen
+responden con `404.html`. No hacen falta variables de entorno.
 
 1. En [vercel.com/new](https://vercel.com/new), importa el repositorio de GitHub.
 2. Deja los valores detectados y pulsa **Deploy**.
