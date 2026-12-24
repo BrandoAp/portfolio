@@ -4,9 +4,12 @@
 @import '@fontsource/spline-sans-mono/600.css';
 @import './theme.css';
 
-/* Anillo de foco común a todos los controles. */
+/*
+ * Anillo de foco común a todos los controles. El alto contraste no muestra sombras, así que
+ * outline-hidden conserva ahí un contorno que el sistema colorea.
+ */
 @utility focus-ring {
-  @apply focus-visible:ring-2 focus-visible:ring-accent-sky focus-visible:outline-none;
+  @apply focus-visible:ring-2 focus-visible:ring-accent-sky focus-visible:outline-hidden;
 }
 
 @utility transition-state {
