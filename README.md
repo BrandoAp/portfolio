@@ -4,7 +4,8 @@ Sitio personal en español e inglés, hecho con Vue 3, Vite, TypeScript y Tailwi
 
 ## Comandos
 
-Requiere Node.js 22.18 o superior.
+Requiere Node.js 26, la versión que usa Vercel. Se define en `engines.node` de `package.json` y
+GitHub Actions la lee de ahí.
 
 | Comando             | Qué hace                                      |
 | ------------------- | --------------------------------------------- |
@@ -15,7 +16,7 @@ Requiere Node.js 22.18 o superior.
 | `npm run test:unit` | Pruebas                                       |
 | `npm run lint`      | Revisa y corrige el código                    |
 | `npm run format`    | Da formato con Prettier                       |
-| `npm run check`     | Las mismas comprobaciones que Vercel CI       |
+| `npm run check`     | Pruebas, tipos, lint y formato, sin corregir  |
 
 ## Estructura
 
@@ -128,7 +129,3 @@ responden con `404.html`. No hacen falta variables de entorno.
 2. Deja los valores detectados y pulsa **Deploy**.
 
 Desde entonces, cada push a `main` publica el sitio y cada pull request genera una vista previa.
-
-**Vercel CI** ejecuta en cada push las tareas con la etiqueta `ci` de `turbo.json`: pruebas, tipos,
-lint y formato. Solo revisan, no modifican archivos. El build no está incluido porque Vercel ya lo
-hace al desplegar.

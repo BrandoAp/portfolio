@@ -1,9 +1,0 @@
-{
-  "$schema": "https://turborepo.dev/schema.json",
-  "tasks": {
-    "test": { "tags": ["ci"] },
-    "type-check": { "tags": ["ci"] },
-    "check:lint": { "tags": ["ci"] },
-    "check:format": { "tags": ["ci"] }
-  }
-}
