@@ -5,6 +5,7 @@ export const profile: Profile = {
   email: 'brandoavilasx@gmail.com',
   location: { es: 'Panamá', en: 'Panama' },
   languages: 'Español / English',
+  jobTitle: { es: 'Desarrollador Full-Stack', en: 'Full-Stack Developer' },
   role: {
     es: 'Desarrollador Full-Stack | Automatización con IA y aplicaciones web',
     en: 'Full-Stack Developer | AI Automation & Web Apps',

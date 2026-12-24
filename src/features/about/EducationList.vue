@@ -12,7 +12,7 @@ const { localize } = useI18n()
     <article v-for="degree in education" :key="degree.title.es" class="relative">
       <div
         class="absolute top-6 -left-7 size-5 rounded-full border-2 bg-navy-base"
-        :class="degree.current ? 'border-accent-blue' : 'border-outline'"
+        :class="degree.current ? 'border-ink-primary' : 'border-outline'"
         aria-hidden="true"
       />
       <BaseCard class="flex flex-col gap-gutter-xs">

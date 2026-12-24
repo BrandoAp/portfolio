@@ -35,8 +35,9 @@ src/
   styles/      theme.css contiene los colores, tamaños y tipografías
 ```
 
-Las dependencias van en un solo sentido: `views → features → components`. Los
-componentes de `ui/` no importan contenido ni funcionalidades; ESLint lo comprueba.
+Las dependencias van en un solo sentido: `views → features → components`. Una
+funcionalidad no importa de otra, `components/` no importa funcionalidades ni páginas, y `ui/`
+tampoco importa contenido; ESLint lo comprueba.
 
 ## Cómo agregar información
 

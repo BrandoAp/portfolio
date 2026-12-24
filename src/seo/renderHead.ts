@@ -40,7 +40,7 @@ export function renderPersonData(): string {
     '@type': 'Person',
     name: profile.name,
     url: new URL('/', SITE_URL).href,
-    jobTitle: profile.role.es.split(' | ')[0],
+    jobTitle: profile.jobTitle.es,
     description: profile.summary.es,
     address: { '@type': 'PostalAddress', addressCountry: 'PA' },
     knowsAbout: profile.coreStack,
