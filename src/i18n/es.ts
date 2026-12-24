@@ -12,6 +12,28 @@ export const es = {
     services: 'Servicios',
     contact: 'Contacto',
   },
+  /** Título y descripción de cada página, para la pestaña y los buscadores. */
+  pages: {
+    home: {
+      title: 'Desarrollador Full-Stack en Panamá',
+      description:
+        'Desarrollador Full-Stack en Panamá. Construyo aplicaciones web, automatizaciones y herramientas con IA que conectan sistemas y ahorran tiempo a los equipos.',
+    },
+    about: {
+      title: 'Acerca y Experiencia',
+      description:
+        'Experiencia, formación y certificaciones de Brando Avila, desarrollador Full-Stack en Panamá: Python, Django, APIs REST y automatización con IA.',
+    },
+    projects: {
+      title: 'Proyectos',
+      description:
+        'Proyectos de código abierto de Brando Avila: servidores MCP, APIs REST y servicios backend, con sus tecnologías y su repositorio en GitHub.',
+    },
+    notFound: {
+      title: 'Página no encontrada',
+      description: 'La dirección no existe o ha cambiado. Vuelve al inicio para seguir navegando.',
+    },
+  },
   language: { label: 'ES / EN', switch: 'Cambiar idioma a inglés' },
   hero: {
     email: 'Escribir por correo',

@@ -27,9 +27,24 @@ describe('App', () => {
     expect(wrapper.get('h1').text()).toBe(heading)
   })
 
-  it('envía las rutas desconocidas al inicio', async () => {
-    const { router } = await mountAt('/no-existe')
-    expect(router.currentRoute.value.path).toBe('/')
+  it('muestra la página de error en las rutas desconocidas', async () => {
+    const { wrapper } = await mountAt('/no-existe')
+    expect(wrapper.get('h1').text()).toBe('Página no encontrada')
+    expect(document.querySelector('link[rel="canonical"]')).toBeNull()
+  })
+
+  it('actualiza la descripción y la URL canónica al navegar', async () => {
+    const { router } = await mountAt('/')
+    const description = () =>
+      document.querySelector('meta[name="description"]')?.getAttribute('content')
+    const initial = description()
+
+    await router.push('/acerca')
+    await flushPromises()
+    expect(description()).not.toBe(initial)
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      'https://brandodev-portfolio.vercel.app/acerca',
+    )
   })
 
   it('marca solo el enlace activo, también en los que llevan a una sección', async () => {

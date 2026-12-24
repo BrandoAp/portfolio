@@ -3,19 +3,22 @@ import { watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import AppFooter from '@/components/layout/AppFooter.vue'
 import AppHeader from '@/components/layout/AppHeader.vue'
-import { profile } from '@/content/profile'
 import { useI18n } from '@/i18n/useI18n'
+import type { RouteName } from '@/router/routes'
+import { applyPageHead, getPageHead } from '@/seo/pageHead'
 
 const route = useRoute()
-const { locale, t, localize } = useI18n()
+const { locale, t } = useI18n()
 
-watchEffect(() => {
-  const page = route.meta.title
-  document.documentElement.lang = locale.value
-  document.title = page
-    ? `${t.value.nav[page]} | ${profile.name}`
-    : `${profile.name} | ${localize(profile.role).replace(' | ', ' · ')}`
-})
+// Con `flush: 'post'` no se ejecuta al generar el HTML estático, donde no existe `document`.
+watchEffect(
+  () => {
+    document.documentElement.lang = locale.value
+    // Antes de la primera navegación la ruta aún no tiene nombre.
+    if (route.name) applyPageHead(getPageHead(route.name as RouteName, route.path, t.value))
+  },
+  { flush: 'post' },
+)
 </script>
 
 <template>
