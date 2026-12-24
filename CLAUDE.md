@@ -23,7 +23,8 @@ Antes de dar un cambio por terminado: pruebas, `lint` y `build` sin errores.
 ## Arquitectura
 
 - **Dependencias en un solo sentido:** `views → features → components`. Una feature no importa de
-  otra. `components/ui/` no importa contenido, features ni vistas (ESLint lo comprueba).
+  otra, `components/` no importa features ni vistas y `components/ui/` tampoco importa contenido. ESLint
+  lo comprueba con la regla propia `app/layer-boundaries`, también en rutas relativas e `import()`.
 - **`views/`** solo ordena secciones; la lógica y el marcado van en `features/`.
 - **`content/` y `i18n/` son distintos:** los datos (proyectos, empleos, perfil) van en `content/`
   como `Localized` (`{ es, en }`) y se leen con `localize()`. Los textos de interfaz van en
