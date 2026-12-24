@@ -23,7 +23,11 @@ describe('HTML estático', () => {
 
   it('describe a la persona solo en el inicio, con JSON válido', async () => {
     const json = (await render('/')).head.match(/ld\+json">(.+?)<\/script>/)?.[1]
-    expect(JSON.parse(json ?? '')).toMatchObject({ '@type': 'Person', name: 'Brando Avila' })
+    expect(JSON.parse(json ?? '')).toMatchObject({
+      '@type': 'Person',
+      name: 'Brando Avila',
+      jobTitle: 'Desarrollador Full-Stack',
+    })
     expect((await render('/acerca')).head).not.toContain('ld+json')
   })
 

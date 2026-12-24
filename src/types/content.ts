@@ -11,6 +11,8 @@ export interface Profile {
   email: string
   location: Localized
   languages: string
+  /** Solo el cargo, para los datos estructurados de schema.org. */
+  jobTitle: Localized
   role: Localized
   roleLine: Localized
   stackLine: Localized
