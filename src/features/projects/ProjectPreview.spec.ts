@@ -1,10 +1,8 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import type { Project } from '@/types/content'
-import { projects } from '@/content/projects'
 import ProjectPreview from './ProjectPreview.vue'
+import { mcpProject as base } from './projects.fixture'
 
-const base = projects[0] as Project
 const demo = { src: '/demo.gif', alt: { es: 'Demostración', en: 'Demo' } }
 
 describe('ProjectPreview', () => {

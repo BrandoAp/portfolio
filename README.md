@@ -4,7 +4,8 @@ Sitio personal en español e inglés, hecho con Vue 3, Vite, TypeScript y Tailwi
 
 ## Comandos
 
-Requiere Node.js 22.18 o superior.
+Requiere Node.js 26, la versión que usa Vercel. Se define en `engines.node` de `package.json` y
+GitHub Actions la lee de ahí.
 
 | Comando             | Qué hace                                      |
 | ------------------- | --------------------------------------------- |
@@ -15,7 +16,7 @@ Requiere Node.js 22.18 o superior.
 | `npm run test:unit` | Pruebas                                       |
 | `npm run lint`      | Revisa y corrige el código                    |
 | `npm run format`    | Da formato con Prettier                       |
-| `npm run check`     | Las mismas comprobaciones que Vercel CI       |
+| `npm run check`     | Pruebas, tipos, lint y formato, sin corregir  |
 
 ## Estructura
 
@@ -34,8 +35,9 @@ src/
   styles/      theme.css contiene los colores, tamaños y tipografías
 ```
 
-Las dependencias van en un solo sentido: `views → features → components`. Los
-componentes de `ui/` no importan contenido ni funcionalidades; ESLint lo comprueba.
+Las dependencias van en un solo sentido: `views → features → components`. Una
+funcionalidad no importa de otra, `components/` no importa funcionalidades ni páginas, y `ui/`
+tampoco importa contenido; ESLint lo comprueba.
 
 ## Cómo agregar información
 
@@ -84,14 +86,16 @@ si falta uno, o falta un campo obligatorio, `npm run build` lo señala.
    ```
 
 3. Colócalo en la página, dentro de `src/views/`.
-4. Si va en el menú, añade su entrada en `src/config/navigation.ts`.
+4. Si va en el menú, añade su texto a `nav.links` en `src/i18n/` y su entrada en
+   `src/config/navigation.ts`.
 
 ## Cómo agregar una página
 
 1. Crea la vista en `src/views/`.
 2. Añade su nombre a `RouteName` y su ruta a `pages` en `src/router/routes.ts`.
 3. Añade su título y descripción a `pages` en `src/i18n/es.ts` y `en.ts`.
-4. Si va en el menú, añádela a `src/config/navigation.ts`.
+4. Si va en el menú, añade su texto a `nav.links` en `src/i18n/` y su entrada en
+   `src/config/navigation.ts`.
 
 El HTML estático y el sitemap se generan solos a partir de `pages`.
 
@@ -126,7 +130,3 @@ responden con `404.html`. No hacen falta variables de entorno.
 2. Deja los valores detectados y pulsa **Deploy**.
 
 Desde entonces, cada push a `main` publica el sitio y cada pull request genera una vista previa.
-
-**Vercel CI** ejecuta en cada push las tareas con la etiqueta `ci` de `turbo.json`: pruebas, tipos,
-lint y formato. Solo revisan, no modifican archivos. El build no está incluido porque Vercel ya lo
-hace al desplegar.

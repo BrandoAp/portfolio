@@ -11,7 +11,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 const isBlank = (value: unknown) => typeof value !== 'string' || value.trim() === ''
 
-/** Rutas de los textos de interfaz, como `nav.home`, con su valor. */
+/** Rutas de los textos de interfaz, como `nav.links.home`, con su valor. */
 function entries(value: unknown, path = ''): [string, unknown][] {
   if (typeof value === 'function') return [[path, value('1', '2')]]
   if (!isRecord(value)) return [[path, value]]

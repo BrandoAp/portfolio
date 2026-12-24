@@ -2,7 +2,7 @@ import type { Messages } from '@/i18n/es'
 import type { RouteName } from '@/router/routes'
 
 export interface NavigationItem {
-  label: Exclude<keyof Messages['nav'], 'label' | 'mobileLabel' | 'openMenu' | 'closeMenu'>
+  label: keyof Messages['nav']['links']
   to: { name: RouteName; hash?: `#${string}` }
 }
 

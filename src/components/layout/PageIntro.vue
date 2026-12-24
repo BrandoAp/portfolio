@@ -19,7 +19,7 @@ const { t } = useI18n()
         class="focus-ring inline-flex items-center gap-1 rounded-sm text-accent-sky hover:underline"
       >
         <AppIcon name="arrow_back" class="text-body-md" />
-        {{ t.nav.home }}
+        {{ t.nav.links.home }}
       </RouterLink>
       <span aria-hidden="true">/</span>
       <span aria-current="page">{{ current }}</span>

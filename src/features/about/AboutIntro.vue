@@ -13,7 +13,7 @@ const { t, localize } = useI18n()
   <section
     class="mx-auto flex max-w-6xl flex-col gap-gutter-xl px-gutter-lg pt-gutter-xl pb-section"
   >
-    <PageIntro :title="t.about.title" :current="t.nav.about">
+    <PageIntro :title="t.about.title" :current="t.nav.links.about">
       <p class="font-label text-label-lg text-accent-sky">{{ localize(profile.roleLine) }}</p>
     </PageIntro>
 

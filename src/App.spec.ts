@@ -2,6 +2,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory } from 'vue-router'
 import App from './App.vue'
+import { SITE_URL } from './config/site'
 import { createAppRouter } from './router'
 
 const mountAt = async (path: string) => {
@@ -43,7 +44,7 @@ describe('App', () => {
     await flushPromises()
     expect(description()).not.toBe(initial)
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
-      'https://brandodev-portfolio.vercel.app/acerca',
+      `${SITE_URL}/acerca`,
     )
   })
 

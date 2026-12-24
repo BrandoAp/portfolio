@@ -17,7 +17,7 @@ const props = withDefaults(
 const variants = {
   primary: 'bg-dark-primary text-dark-on-primary hover:bg-accent-sky',
   secondary:
-    'border border-outline bg-navy-surface text-ink-primary hover:border-accent-blue hover:bg-dark-surface-container-high',
+    'border border-outline bg-navy-surface text-ink-primary hover:border-ink-primary hover:bg-dark-surface-container-high',
   outline:
     'border border-outline bg-navy-base text-ink-primary hover:border-accent-sky hover:text-accent-sky',
 }

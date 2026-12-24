@@ -17,7 +17,7 @@ const { t, localize } = useI18n()
         <p
           class="inline-flex items-center gap-gutter-sm self-start rounded-full border border-outline-subtle bg-navy-surface px-3 py-1 font-label text-label-md"
         >
-          <span class="size-2 rounded-full bg-accent-blue" aria-hidden="true" />
+          <span class="size-2 rounded-full bg-ink-primary" aria-hidden="true" />
           {{ localize(profile.location) }} · {{ profile.languages }}
         </p>
 
@@ -48,7 +48,7 @@ const { t, localize } = useI18n()
           </BaseButton>
           <BaseButton variant="outline" :to="{ name: 'about' }">
             <AppIcon name="timeline" class="text-title-lg" />
-            {{ t.nav.about }}
+            {{ t.nav.links.about }}
           </BaseButton>
         </div>
       </div>
