@@ -106,6 +106,17 @@ en eventos, `onMounted` o efectos con `flush: 'post'`.
 - **Imagen para compartir:** edita `scripts/social-image.html`, captúrala a 1200 × 630 y guárdala
   en `public/og.png`.
 
+## Comprobaciones en GitHub
+
+`.github/workflows/ci.yml` revisa cada pull request y cada push a `main`:
+
+| Comprobación     | Falla si                                                       | En local                             |
+| ---------------- | -------------------------------------------------------------- | ------------------------------------ |
+| Formato y ESLint | Hay código sin formato, errores o texto fijo en un componente  | `npm run check:format`, `check:lint` |
+| Traducciones     | Falta un texto en español o inglés, o está vacío               | `npm run check:i18n`                 |
+| SEO              | Una página no tiene título, descripción, URL canónica o imagen | `npm run build`, `check:seo`         |
+| Pruebas          | Falla alguna prueba                                            | `npm test`                           |
+
 ## Publicación en Vercel
 
 `vercel.json` ya define la compilación, la caché y las direcciones sin `.html`. Las que no existen
