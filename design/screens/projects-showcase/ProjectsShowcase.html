@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brando Avila — Proyectos | Automatización con IA, MCP y Backend</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-navy-base text-ink-primary font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <div class="min-h-screen flex flex-col bg-navy-base">
+
+    <!-- Top Navigation (Shell Parity with PortfolioHome) -->
+    <header class="sticky top-0 z-30 bg-navy-base border-b border-outline-subtle">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../portfolio-home/PortfolioHome.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky rounded-sm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-accent-sky shrink-0">
+            <circle cx="5" cy="6" r="2.25" fill="currentColor" />
+            <circle cx="19" cy="6" r="2.25" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="12" cy="18" r="2.25" fill="currentColor" />
+            <line x1="7" y1="7" x2="17" y2="6" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.6" />
+            <line x1="6" y1="8" x2="11" y2="16" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.6" />
+            <line x1="18" y1="8" x2="13" y2="16" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.6" />
+          </svg>
+          <span class="font-headline text-title-lg text-ink-primary" data-design-text-token="title-lg">Brando Avila</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../portfolio-home/PortfolioHome.html#acerca" class="font-label text-label-lg text-ink-secondary hover:text-ink-primary transition-colors duration-state-change ease-state-change" data-i18n="nav_about" data-design-text-token="label-lg">Acerca</a>
+          <a href="../portfolio-home/PortfolioHome.html#servicios" class="font-label text-label-lg text-ink-secondary hover:text-ink-primary transition-colors duration-state-change ease-state-change" data-i18n="nav_services" data-design-text-token="label-lg">Servicios</a>
+          <a href="#proyectos-showcase" aria-current="page" class="font-label text-label-lg text-accent-sky transition-colors duration-state-change ease-state-change" data-i18n="nav_projects" data-design-text-token="label-lg">Proyectos</a>
+          <a href="../portfolio-home/PortfolioHome.html#experiencia" class="font-label text-label-lg text-ink-secondary hover:text-ink-primary transition-colors duration-state-change ease-state-change" data-i18n="nav_experience" data-design-text-token="label-lg">Experiencia</a>
+          <a href="../portfolio-home/PortfolioHome.html#contacto" class="font-label text-label-lg text-ink-secondary hover:text-ink-primary transition-colors duration-state-change ease-state-change" data-i18n="nav_contact" data-design-text-token="label-lg">Contacto</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button
+            id="lang-toggle"
+            type="button"
+            aria-label="Cambiar idioma a inglés"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-navy-surface border border-outline text-ink-primary font-label text-label-md hover:border-accent-sky hover:text-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-body-md text-accent-sky" aria-hidden="true">translate</span>
+            <span id="lang-label" data-design-text-token="label-md">ES / EN</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Abrir menú de navegación"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-navy-surface border border-outline text-ink-primary hover:border-accent-sky hover:text-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-menu" hidden aria-label="Navegación móvil" class="md:hidden border-t border-outline-subtle bg-dark-surface-container-low px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="../portfolio-home/PortfolioHome.html#acerca" class="py-2 font-label text-label-lg text-ink-secondary hover:text-ink-primary" data-i18n="nav_about" data-design-text-token="label-lg">Acerca</a>
+        <a href="../portfolio-home/PortfolioHome.html#servicios" class="py-2 font-label text-label-lg text-ink-secondary hover:text-ink-primary" data-i18n="nav_services" data-design-text-token="label-lg">Servicios</a>
+        <a href="#proyectos-showcase" class="py-2 font-label text-label-lg text-accent-sky" data-i18n="nav_projects" data-design-text-token="label-lg">Proyectos</a>
+        <a href="../portfolio-home/PortfolioHome.html#experiencia" class="py-2 font-label text-label-lg text-ink-secondary hover:text-ink-primary" data-i18n="nav_experience" data-design-text-token="label-lg">Experiencia</a>
+        <a href="../portfolio-home/PortfolioHome.html#contacto" class="py-2 font-label text-label-lg text-ink-secondary hover:text-ink-primary" data-i18n="nav_contact" data-design-text-token="label-lg">Contacto</a>
+      </nav>
+    </header>
+
+    <main id="proyectos-showcase" class="flex-1">
+
+      <!-- Showcase Header & Filter Controls -->
+      <section class="max-w-6xl mx-auto px-gutter-lg pt-gutter-xl pb-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm max-w-prose">
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../portfolio-home/PortfolioHome.html" class="inline-flex items-center gap-1 font-label text-label-md text-accent-sky hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky rounded-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+              <span data-i18n="back_home" data-design-text-token="label-md">Inicio</span>
+            </a>
+            <span class="font-label text-label-md text-ink-secondary" aria-hidden="true">/</span>
+            <span class="font-label text-label-md text-ink-secondary" data-i18n="nav_projects" data-design-text-token="label-md">Proyectos</span>
+          </div>
+
+          <h1
+            data-component-id="typography-display"
+            data-component-type="typography"
+            data-component-variant="display"
+            data-design-text-token="display-lg"
+            data-i18n="showcase_title"
+            class="font-display text-display-lg-mobile md:text-display-lg text-ink-primary text-balance"
+          >Proyectos</h1>
+
+          <p
+            data-component-id="typography-body"
+            data-component-type="typography"
+            data-component-variant="body"
+            data-design-text-token="body-lg"
+            data-i18n="showcase_subtitle"
+            class="font-body text-body-lg text-ink-secondary text-pretty"
+          >Servidores MCP, APIs REST y servicios backend de código abierto. Explora la arquitectura de cada proyecto o revisa su repositorio en GitHub.</p>
+        </div>
+
+        <!-- Interactive Category Filter Row -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-subtle">
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filtrar proyectos por categoría">
+            <button
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+              class="filter-btn inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky"
+            >
+              <span data-i18n="filter_all" data-design-text-token="label-lg">Todos</span>
+            </button>
+            <button
+              type="button"
+              data-filter="mcp"
+              aria-pressed="false"
+              class="filter-btn inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-navy-surface border border-outline text-ink-primary font-label text-label-lg hover:border-accent-sky hover:text-accent-sky transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky"
+            >
+              <span data-i18n="filter_mcp" data-design-text-token="label-lg">IA &amp; MCP</span>
+            </button>
+            <button
+              type="button"
+              data-filter="django"
+              aria-pressed="false"
+              class="filter-btn inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-navy-surface border border-outline text-ink-primary font-label text-label-lg hover:border-accent-sky hover:text-accent-sky transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky"
+            >
+              <span data-i18n="filter_django" data-design-text-token="label-lg">Python &amp; Django</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs">
+            <span
+              id="project-count-badge"
+              data-component-id="badge-numeric"
+              data-component-type="badge"
+              data-component-variant="numeric"
+              role="status"
+              class="inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm tabular-nums"
+            >
+              <span id="project-count-num" data-design-text-token="label-sm">2</span>
+            </span>
+            <span id="project-count-label" class="font-label text-label-md text-ink-secondary" data-i18n="projects_shown" data-design-text-token="label-md">proyectos visibles</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Project Cards Grid -->
+      <section class="max-w-6xl mx-auto px-gutter-lg pb-section">
+        <div id="projects-grid" class="grid grid-cols-1 gap-gutter-lg">
+
+          <!-- Project Card 1: odoo-mcp -->
+          <article
+            data-project-card
+            data-category="mcp django"
+            data-project-id="odoo-mcp"
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg p-gutter-lg rounded-md bg-navy-surface border border-outline hover:border-accent-sky transition-colors duration-state-change ease-state-change"
+          >
+            <!-- Interactive Media / Architecture Switcher -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm text-ink-secondary" data-i18n="preview_label" data-design-text-token="label-sm">Vista previa</span>
+                <div class="inline-flex rounded bg-navy-base border border-outline-subtle p-0.5" role="tablist" aria-label="Modo de vista previa para odoo-mcp">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    data-preview-tab="demo"
+                    data-target="odoo-mcp"
+                    class="preview-tab px-2.5 py-1 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm cursor-pointer transition-colors duration-state-change ease-state-change"
+                  >
+                    <span data-i18n="tab_demo" data-design-text-token="label-sm">Demo / GIF</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-preview-tab="arch"
+                    data-target="odoo-mcp"
+                    class="preview-tab px-2.5 py-1 rounded-sm text-ink-secondary hover:text-ink-primary font-label text-label-sm cursor-pointer transition-colors duration-state-change ease-state-change"
+                  >
+                    <span data-i18n="tab_arch" data-design-text-token="label-sm">Arquitectura</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Panel A: Demo Screenshot / GIF Slot -->
+              <div data-preview-panel="demo" data-owner="odoo-mcp" class="aspect-video rounded-sm bg-navy-base border border-dashed border-outline flex flex-col items-center justify-center gap-gutter-xs p-gutter-md text-center">
+                <span class="material-symbols-outlined text-headline-lg text-ink-secondary" aria-hidden="true">smart_display</span>
+                <span class="font-label text-label-md text-ink-secondary" data-i18n="demo_slot" data-design-text-token="label-md">Espacio para captura o GIF de demo</span>
+                <span class="font-label text-label-sm text-accent-sky" data-design-text-token="label-sm">odoo-mcp</span>
+              </div>
+
+              <!-- Panel B: Interactive Architecture Node Diagram -->
+              <div data-preview-panel="arch" data-owner="odoo-mcp" hidden class="aspect-video rounded-sm bg-navy-base border border-outline-subtle flex items-center justify-center p-gutter-md">
+                <svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo de arquitectura de odoo-mcp" class="w-full h-full">
+                  <line x1="88" y1="90" x2="132" y2="90" stroke="#141413" stroke-width="1.5" />
+                  <line x1="228" y1="90" x2="272" y2="90" stroke="#141413" stroke-width="1.5" />
+                  <rect x="16" y="64" width="72" height="52" rx="6" fill="#EFE6D8" stroke="#B8AB96" stroke-width="1.5" />
+                  <text x="52" y="88" text-anchor="middle" fill="#141413" font-family="Inter, sans-serif" font-size="11" font-weight="600">Claude</text>
+                  <text x="52" y="103" text-anchor="middle" fill="#4A463F" font-family="Spline Sans Mono, monospace" font-size="9">MCP Client</text>
+                  <rect x="132" y="56" width="96" height="68" rx="6" fill="#262421" stroke="#141413" stroke-width="1.5" />
+                  <text x="180" y="84" text-anchor="middle" fill="#F3EDE4" font-family="Inter, sans-serif" font-size="11" font-weight="600">FastMCP</text>
+                  <text x="180" y="100" text-anchor="middle" fill="#D8C7AE" font-family="Spline Sans Mono, monospace" font-size="9">Read-Only</text>
+                  <text x="180" y="113" text-anchor="middle" fill="#A8A298" font-family="Spline Sans Mono, monospace" font-size="8">Pydantic JSON</text>
+                  <rect x="272" y="64" width="72" height="52" rx="6" fill="#EFE6D8" stroke="#B8AB96" stroke-width="1.5" />
+                  <text x="308" y="88" text-anchor="middle" fill="#141413" font-family="Inter, sans-serif" font-size="11" font-weight="600">Odoo 18</text>
+                  <text x="308" y="103" text-anchor="middle" fill="#4A463F" font-family="Spline Sans Mono, monospace" font-size="9">Std Modules</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Card Body & Interactive Controls -->
+            <div class="lg:col-span-7 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h2 class="font-headline text-headline-md text-ink-primary" data-design-text-token="headline-md">odoo-mcp</h2>
+                    <p class="font-label text-label-md text-ink-secondary tabular-nums" data-i18n="proj_1_meta" data-design-text-token="label-md">Noviembre 2026 – actualidad · Código abierto</p>
+                  </div>
+                  <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-primary-container border border-accent-blue text-dark-on-primary-container font-label text-label-md">
+                    <span data-i18n="proj_open_source" data-design-text-token="label-md">Open Source</span>
+                  </span>
+                </header>
+
+                <p class="font-body text-body-md text-ink-secondary text-pretty" data-i18n="proj_1_desc" data-design-text-token="body-md">
+                  Servidor MCP de solo lectura para Odoo 18, hecho con Python y FastMCP. Permite a un asistente de IA revisar el estado de una instancia de Odoo en lenguaje natural.
+                </p>
+
+                <!-- Expandable Technical Details -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <button
+                    type="button"
+                    aria-expanded="true"
+                    aria-controls="details-odoo-mcp"
+                    data-details-toggle="odoo-mcp"
+                    class="inline-flex items-center gap-1.5 self-start font-label text-label-md text-accent-sky hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky rounded-sm"
+                  >
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_less</span>
+                    <span data-details-label="odoo-mcp" data-i18n="hide_details" data-design-text-token="label-md">Ocultar detalles técnicos</span>
+                  </button>
+
+                  <ul id="details-odoo-mcp" class="flex flex-col gap-1.5">
+                    <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                      <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                      <span data-i18n="proj_1_b1" data-design-text-token="body-md">Herramientas que devuelven JSON estructurado con esquemas Pydantic.</span>
+                    </li>
+                    <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                      <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                      <span data-i18n="proj_1_b2" data-design-text-token="body-md">Solo lectura por diseño; usa únicamente módulos estándar de Odoo.</span>
+                    </li>
+                    <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                      <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                      <span data-i18n="proj_1_b3" data-design-text-token="body-md">Pruebas con Odoo simulado (pytest + respx) y tipado estricto con mypy.</span>
+                    </li>
+                    <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                      <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                      <span data-i18n="proj_1_b4" data-design-text-token="body-md">Desarrollado con programación asistida por IA (Claude Code), con skills, hooks y un subagente que revisa la documentación.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-md border-t border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Python</span></span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">FastMCP</span></span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Pydantic</span></span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">pytest</span></span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">respx</span></span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">mypy</span></span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Docker</span></span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button
+                    type="button"
+                    data-quick-view="odoo-mcp"
+                    data-component-id="button-secondary"
+                    data-component-type="button"
+                    data-component-variant="secondary"
+                    class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-2 rounded bg-navy-base border border-outline text-ink-primary font-label text-label-lg hover:border-accent-sky hover:text-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change cursor-pointer"
+                  >
+                    <span class="material-symbols-outlined text-title-lg text-accent-sky" aria-hidden="true">open_in_full</span>
+                    <span data-i18n="quick_view" data-design-text-token="label-lg">Vista rápida</span>
+                  </button>
+
+                  <a
+                    href="https://github.com/BrandoAp/odoo-mcp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-component-id="button-primary"
+                    data-component-type="button"
+                    data-component-variant="primary"
+                    class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change"
+                  >
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">code</span>
+                    <span data-i18n="view_github" data-design-text-token="label-lg">Ver en GitHub</span>
+                  </a>
+                </div>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Project Card 2: BookVerse -->
+          <article
+            data-project-card
+            data-category="django"
+            data-project-id="book-verse"
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg p-gutter-lg rounded-md bg-navy-surface border border-outline hover:border-accent-sky transition-colors duration-state-change ease-state-change"
+          >
+            <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm text-ink-secondary" data-i18n="preview_label" data-design-text-token="label-sm">Vista previa</span>
+                <div class="inline-flex rounded bg-navy-base border border-outline-subtle p-0.5" role="tablist" aria-label="Modo de vista previa para BookVerse">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    data-preview-tab="demo"
+                    data-target="book-verse"
+                    class="preview-tab px-2.5 py-1 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm cursor-pointer transition-colors duration-state-change ease-state-change"
+                  >
+                    <span data-i18n="tab_demo" data-design-text-token="label-sm">Demo / GIF</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-preview-tab="arch"
+                    data-target="book-verse"
+                    class="preview-tab px-2.5 py-1 rounded-sm text-ink-secondary hover:text-ink-primary font-label text-label-sm cursor-pointer transition-colors duration-state-change ease-state-change"
+                  >
+                    <span data-i18n="tab_arch" data-design-text-token="label-sm">Arquitectura</span>
+                  </button>
+                </div>
+              </div>
+
+              <div data-preview-panel="demo" data-owner="book-verse" class="aspect-video rounded-sm bg-navy-base border border-dashed border-outline flex flex-col items-center justify-center gap-gutter-xs p-gutter-md text-center">
+                <span class="material-symbols-outlined text-headline-lg text-ink-secondary" aria-hidden="true">smart_display</span>
+                <span class="font-label text-label-md text-ink-secondary" data-i18n="demo_slot" data-design-text-token="label-md">Espacio para captura o GIF de demo</span>
+                <span class="font-label text-label-sm text-accent-sky" data-design-text-token="label-sm">BookVerse</span>
+              </div>
+
+              <div data-preview-panel="arch" data-owner="book-verse" hidden class="aspect-video rounded-sm bg-navy-base border border-outline-subtle flex items-center justify-center p-gutter-md">
+                <svg viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo de arquitectura de BookVerse" class="w-full h-full">
+                  <line x1="88" y1="90" x2="132" y2="90" stroke="#141413" stroke-width="1.5" />
+                  <line x1="228" y1="90" x2="272" y2="90" stroke="#141413" stroke-width="1.5" />
+                  <rect x="16" y="64" width="72" height="52" rx="6" fill="#EFE6D8" stroke="#B8AB96" stroke-width="1.5" />
+                  <text x="52" y="88" text-anchor="middle" fill="#141413" font-family="Inter, sans-serif" font-size="11" font-weight="600">REST</text>
+                  <text x="52" y="103" text-anchor="middle" fill="#4A463F" font-family="Spline Sans Mono, monospace" font-size="9">Endpoints</text>
+                  <rect x="132" y="56" width="96" height="68" rx="6" fill="#262421" stroke="#141413" stroke-width="1.5" />
+                  <text x="180" y="84" text-anchor="middle" fill="#F3EDE4" font-family="Inter, sans-serif" font-size="11" font-weight="600">DRF</text>
+                  <text x="180" y="100" text-anchor="middle" fill="#D8C7AE" font-family="Spline Sans Mono, monospace" font-size="9">APIViews</text>
+                  <text x="180" y="113" text-anchor="middle" fill="#A8A298" font-family="Spline Sans Mono, monospace" font-size="8">Serializers</text>
+                  <rect x="272" y="64" width="72" height="52" rx="6" fill="#EFE6D8" stroke="#B8AB96" stroke-width="1.5" />
+                  <text x="308" y="88" text-anchor="middle" fill="#141413" font-family="Inter, sans-serif" font-size="11" font-weight="600">Django</text>
+                  <text x="308" y="103" text-anchor="middle" fill="#4A463F" font-family="Spline Sans Mono, monospace" font-size="9">Managers</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h2 class="font-headline text-headline-md text-ink-primary" data-design-text-token="headline-md">BookVerse</h2>
+                    <p class="font-label text-label-md text-ink-secondary tabular-nums" data-i18n="proj_2_meta" data-design-text-token="label-md">Noviembre – diciembre 2025</p>
+                  </div>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md">
+                    <span data-design-text-token="label-md">REST API</span>
+                  </span>
+                </header>
+
+                <p class="font-body text-body-md text-ink-secondary text-pretty" data-i18n="proj_2_desc" data-design-text-token="body-md">
+                  API REST en Django y Django REST Framework para gestionar libros, autores, usuarios y reseñas. Incluye lógica personalizada mediante Managers, métodos de modelo, serializers específicos y APIViews con endpoints flexibles.
+                </p>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <button
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="details-book-verse"
+                    data-details-toggle="book-verse"
+                    class="inline-flex items-center gap-1.5 self-start font-label text-label-md text-accent-sky hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky rounded-sm"
+                  >
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+                    <span data-details-label="book-verse" data-i18n="show_details" data-design-text-token="label-md">Ver detalles técnicos</span>
+                  </button>
+
+                  <ul id="details-book-verse" hidden class="flex flex-col gap-1.5">
+                    <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                      <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                      <span data-i18n="proj_2_b1" data-design-text-token="body-md">Gestión de entidades relacionadas: libros, autores, usuarios y reseñas.</span>
+                    </li>
+                    <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                      <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                      <span data-i18n="proj_2_b2" data-design-text-token="body-md">Lógica de dominio encapsulada en Managers y métodos de modelo en Django.</span>
+                    </li>
+                    <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                      <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                      <span data-i18n="proj_2_b3" data-design-text-token="body-md">Serializers específicos y APIViews para construir endpoints flexibles.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-md border-t border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Python</span></span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Django</span></span>
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Django REST Framework</span></span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button
+                    type="button"
+                    data-quick-view="book-verse"
+                    data-component-id="button-secondary"
+                    data-component-type="button"
+                    data-component-variant="secondary"
+                    class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-2 rounded bg-navy-base border border-outline text-ink-primary font-label text-label-lg hover:border-accent-sky hover:text-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change cursor-pointer"
+                  >
+                    <span class="material-symbols-outlined text-title-lg text-accent-sky" aria-hidden="true">open_in_full</span>
+                    <span data-i18n="quick_view" data-design-text-token="label-lg">Vista rápida</span>
+                  </button>
+
+                  <a
+                    href="https://github.com/BrandoAp/book-verse"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-component-id="button-primary"
+                    data-component-type="button"
+                    data-component-variant="primary"
+                    class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change"
+                  >
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">code</span>
+                    <span data-i18n="view_github" data-design-text-token="label-lg">Ver en GitHub</span>
+                  </a>
+                </div>
+              </footer>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Bottom CTA Banner -->
+      <section class="border-t border-outline-subtle bg-dark-surface-container-low">
+        <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <p class="font-body text-body-lg text-ink-secondary max-w-prose text-pretty" data-i18n="contact_cta" data-design-text-token="body-lg">
+            ¿Tienes un proceso repetitivo que automatizar o una idea de aplicación web? Escríbeme.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a
+              href="mailto:brandoavilasx@gmail.com"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change"
+            >
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+              <span data-i18n="cta_email" data-design-text-token="label-lg">Escribir por correo</span>
+            </a>
+            <a
+              href="https://github.com/BrandoAp"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-component-id="button-with-icon"
+              data-component-type="button"
+              data-component-variant="with-icon"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-navy-surface border border-outline text-ink-primary font-label text-label-lg hover:border-accent-sky hover:text-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change"
+            >
+              <span class="material-symbols-outlined text-title-lg text-accent-sky" aria-hidden="true">code</span>
+              <span data-design-text-token="label-lg">GitHub</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell Parity with PortfolioHome) -->
+    <footer class="border-t border-outline-subtle bg-navy-base">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p class="font-label text-label-md text-ink-secondary" data-design-text-token="label-md">Brando Avila · Panamá</p>
+        <p class="font-label text-label-md text-ink-secondary" data-design-text-token="label-md">Python · Django · Vue · MCP</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Quick-View Modal -->
+  <div id="quick-view-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-navy-base/90">
+    <div class="w-full max-w-2xl rounded-md bg-navy-surface border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-md border-b border-outline-subtle pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="modal-title" class="font-headline text-headline-md text-ink-primary" data-design-text-token="headline-md"></h2>
+          <p id="modal-meta" class="font-label text-label-md text-ink-secondary tabular-nums" data-design-text-token="label-md"></p>
+        </div>
+        <button
+          id="modal-close"
+          type="button"
+          aria-label="Cerrar vista rápida"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          class="inline-flex items-center justify-center w-10 h-10 rounded bg-navy-base border border-outline text-ink-primary hover:border-accent-sky hover:text-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="flex flex-col gap-gutter-md">
+        <p id="modal-desc" class="font-body text-body-md text-ink-secondary text-pretty" data-design-text-token="body-md"></p>
+        <ul id="modal-bullets" class="flex flex-col gap-1.5"></ul>
+        <div id="modal-tags" class="flex flex-wrap gap-gutter-xs"></div>
+      </div>
+
+      <footer class="pt-gutter-md border-t border-outline-subtle flex items-center justify-end gap-gutter-sm">
+        <a
+          id="modal-github-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">code</span>
+          <span data-i18n="view_github" data-design-text-token="label-lg">Ver en GitHub</span>
+        </a>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let currentLang = 'es';
+
+      const translations = {
+        es: {
+          nav_about: 'Acerca',
+          nav_services: 'Servicios',
+          nav_projects: 'Proyectos',
+          nav_experience: 'Experiencia',
+          nav_contact: 'Contacto',
+          back_home: 'Inicio',
+          showcase_title: 'Proyectos',
+          showcase_subtitle: 'Servidores MCP, APIs REST y servicios backend de código abierto. Explora la arquitectura de cada proyecto o revisa su repositorio en GitHub.',
+          filter_all: 'Todos',
+          filter_mcp: 'IA & MCP',
+          filter_django: 'Python & Django',
+          projects_shown: 'proyectos visibles',
+          project_shown_single: 'proyecto visible',
+          preview_label: 'Vista previa',
+          tab_demo: 'Demo / GIF',
+          tab_arch: 'Arquitectura',
+          demo_slot: 'Espacio para captura o GIF de demo',
+          proj_1_meta: 'Noviembre 2026 – actualidad · Código abierto',
+          proj_open_source: 'Open Source',
+          proj_1_desc: 'Servidor MCP de solo lectura para Odoo 18, hecho con Python y FastMCP. Permite a un asistente de IA revisar el estado de una instancia de Odoo en lenguaje natural.',
+          proj_1_b1: 'Herramientas que devuelven JSON estructurado con esquemas Pydantic.',
+          proj_1_b2: 'Solo lectura por diseño; usa únicamente módulos estándar de Odoo.',
+          proj_1_b3: 'Pruebas con Odoo simulado (pytest + respx) y tipado estricto con mypy.',
+          proj_1_b4: 'Desarrollado con programación asistida por IA (Claude Code), con skills, hooks y un subagente que revisa la documentación.',
+          proj_2_meta: 'Noviembre – diciembre 2025',
+          proj_2_desc: 'API REST en Django y Django REST Framework para gestionar libros, autores, usuarios y reseñas. Incluye lógica personalizada mediante Managers, métodos de modelo, serializers específicos y APIViews con endpoints flexibles.',
+          proj_2_b1: 'Gestión de entidades relacionadas: libros, autores, usuarios y reseñas.',
+          proj_2_b2: 'Lógica de dominio encapsulada en Managers y métodos de modelo en Django.',
+          proj_2_b3: 'Serializers específicos y APIViews para construir endpoints flexibles.',
+          show_details: 'Ver detalles técnicos',
+          hide_details: 'Ocultar detalles técnicos',
+          quick_view: 'Vista rápida',
+          view_github: 'Ver en GitHub',
+          contact_cta: '¿Tienes un proceso repetitivo que automatizar o una idea de aplicación web? Escríbeme.',
+          cta_email: 'Escribir por correo'
+        },
+        en: {
+          nav_about: 'About',
+          nav_services: 'Services',
+          nav_projects: 'Projects',
+          nav_experience: 'Experience',
+          nav_contact: 'Contact',
+          back_home: 'Home',
+          showcase_title: 'Projects',
+          showcase_subtitle: 'Open-source MCP servers, REST APIs, and backend services. Explore each project architecture or inspect the repository on GitHub.',
+          filter_all: 'All',
+          filter_mcp: 'AI & MCP',
+          filter_django: 'Python & Django',
+          projects_shown: 'projects shown',
+          project_shown_single: 'project shown',
+          preview_label: 'Preview',
+          tab_demo: 'Demo / GIF',
+          tab_arch: 'Architecture',
+          demo_slot: 'Space for demo screenshot or GIF',
+          proj_1_meta: 'November 2026 – present · Open source',
+          proj_open_source: 'Open Source',
+          proj_1_desc: 'Read-only MCP server for Odoo 18 built with Python and FastMCP. Lets an AI assistant inspect an Odoo instance in natural language.',
+          proj_1_b1: 'Tools returning structured JSON validated with Pydantic schemas.',
+          proj_1_b2: 'Read-only by design; uses only standard Odoo modules.',
+          proj_1_b3: 'Tested with mocked Odoo (pytest + respx) and strict mypy typing.',
+          proj_1_b4: 'Built using AI-assisted development (Claude Code) with skills, hooks, and a documentation-review subagent.',
+          proj_2_meta: 'November – December 2025',
+          proj_2_desc: 'REST API in Django and Django REST Framework to manage books, authors, users, and reviews with custom Managers, model methods, serializers, and flexible APIViews.',
+          proj_2_b1: 'Manages related domain entities: books, authors, users, and reviews.',
+          proj_2_b2: 'Domain logic encapsulated in Django Managers and model methods.',
+          proj_2_b3: 'Custom serializers and APIViews for flexible REST endpoints.',
+          show_details: 'Show technical details',
+          hide_details: 'Hide technical details',
+          quick_view: 'Quick view',
+          view_github: 'View on GitHub',
+          contact_cta: 'Have a repetitive process to automate or a web app idea? Write to me.',
+          cta_email: 'Email me'
+        }
+      };
+
+      const projectData = {
+        'odoo-mcp': {
+          title: 'odoo-mcp',
+          metaKey: 'proj_1_meta',
+          descKey: 'proj_1_desc',
+          bulletKeys: ['proj_1_b1', 'proj_1_b2', 'proj_1_b3', 'proj_1_b4'],
+          tags: ['Python', 'FastMCP', 'Pydantic', 'pytest', 'respx', 'mypy', 'Docker'],
+          url: 'https://github.com/BrandoAp/odoo-mcp'
+        },
+        'book-verse': {
+          title: 'BookVerse',
+          metaKey: 'proj_2_meta',
+          descKey: 'proj_2_desc',
+          bulletKeys: ['proj_2_b1', 'proj_2_b2', 'proj_2_b3'],
+          tags: ['Python', 'Django', 'Django REST Framework'],
+          url: 'https://github.com/BrandoAp/book-verse'
+        }
+      };
+
+      // Mobile menu
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Filter buttons
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('[data-project-card]');
+      const countNum = document.getElementById('project-count-num');
+      const countLabel = document.getElementById('project-count-label');
+
+      function updateCountLabel(visibleCount) {
+        if (countNum) countNum.textContent = String(visibleCount);
+        if (countLabel) {
+          const dict = translations[currentLang];
+          countLabel.textContent = visibleCount === 1 ? dict.project_shown_single : dict.projects_shown;
+        }
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              b.className = 'filter-btn inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky';
+            } else {
+              b.className = 'filter-btn inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-navy-surface border border-outline text-ink-primary font-label text-label-lg hover:border-accent-sky hover:text-accent-sky transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky';
+            }
+          });
+
+          let visibleCount = 0;
+          cards.forEach(function (card) {
+            const cats = (card.getAttribute('data-category') || '').split(' ');
+            const show = filter === 'all' || cats.indexOf(filter) !== -1;
+            if (show) {
+              card.removeAttribute('hidden');
+              visibleCount++;
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+          updateCountLabel(visibleCount);
+        });
+      });
+
+      // Preview tabs (Demo vs Architecture)
+      document.querySelectorAll('.preview-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-target');
+          const mode = tab.getAttribute('data-preview-tab');
+
+          document.querySelectorAll('.preview-tab[data-target="' + target + '"]').forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              t.className = 'preview-tab px-2.5 py-1 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm cursor-pointer transition-colors duration-state-change ease-state-change';
+            } else {
+              t.className = 'preview-tab px-2.5 py-1 rounded-sm text-ink-secondary hover:text-ink-primary font-label text-label-sm cursor-pointer transition-colors duration-state-change ease-state-change';
+            }
+          });
+
+          document.querySelectorAll('[data-preview-panel][data-owner="' + target + '"]').forEach(function (panel) {
+            if (panel.getAttribute('data-preview-panel') === mode) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Expandable technical details
+      document.querySelectorAll('[data-details-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-details-toggle');
+          const list = document.getElementById('details-' + id);
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const label = btn.querySelector('[data-details-label]');
+          if (!list) return;
+
+          const isHidden = list.hasAttribute('hidden');
+          if (isHidden) {
+            list.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+            if (icon) icon.textContent = 'expand_less';
+            if (label) label.textContent = translations[currentLang].hide_details;
+          } else {
+            list.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+            if (icon) icon.textContent = 'expand_more';
+            if (label) label.textContent = translations[currentLang].show_details;
+          }
+        });
+      });
+
+      // Quick-view modal
+      const modal = document.getElementById('quick-view-modal');
+      const modalClose = document.getElementById('modal-close');
+      const modalTitle = document.getElementById('modal-title');
+      const modalMeta = document.getElementById('modal-meta');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalBullets = document.getElementById('modal-bullets');
+      const modalTags = document.getElementById('modal-tags');
+      const modalGithub = document.getElementById('modal-github-link');
+
+      function openQuickView(projId) {
+        const data = projectData[projId];
+        if (!data || !modal) return;
+        const dict = translations[currentLang];
+        modalTitle.textContent = data.title;
+        modalMeta.textContent = dict[data.metaKey] || '';
+        modalDesc.textContent = dict[data.descKey] || '';
+        modalGithub.href = data.url;
+
+        modalBullets.innerHTML = '';
+        data.bulletKeys.forEach(function (k) {
+          const li = document.createElement('li');
+          li.className = 'font-body text-body-md text-ink-secondary flex items-start gap-2';
+          const dot = document.createElement('span');
+          dot.className = 'text-accent-sky font-label';
+          dot.setAttribute('aria-hidden', 'true');
+          dot.textContent = '·';
+          const txt = document.createElement('span');
+          txt.textContent = dict[k] || '';
+          li.appendChild(dot);
+          li.appendChild(txt);
+          modalBullets.appendChild(li);
+        });
+
+        modalTags.innerHTML = '';
+        data.tags.forEach(function (tag) {
+          const span = document.createElement('span');
+          span.className = 'inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md';
+          span.textContent = tag;
+          modalTags.appendChild(span);
+        });
+
+        modal.removeAttribute('hidden');
+      }
+
+      function closeQuickView() {
+        if (modal) modal.setAttribute('hidden', '');
+      }
+
+      document.querySelectorAll('[data-quick-view]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openQuickView(btn.getAttribute('data-quick-view'));
+        });
+      });
+
+      if (modalClose) modalClose.addEventListener('click', closeQuickView);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeQuickView();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeQuickView();
+      });
+
+      // Language toggle
+      const langToggle = document.getElementById('lang-toggle');
+      const langLabel = document.getElementById('lang-label');
+      if (langToggle) {
+        langToggle.addEventListener('click', function () {
+          currentLang = currentLang === 'es' ? 'en' : 'es';
+          document.documentElement.lang = currentLang;
+          if (langLabel) langLabel.textContent = currentLang === 'es' ? 'ES / EN' : 'EN / ES';
+          const dict = translations[currentLang];
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key]) el.textContent = dict[key];
+          });
+          // Sync expanded toggle labels
+          document.querySelectorAll('[data-details-toggle]').forEach(function (btn) {
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            const lbl = btn.querySelector('[data-details-label]');
+            if (lbl) lbl.textContent = expanded ? dict.hide_details : dict.show_details;
+          });
+          const visibleCards = document.querySelectorAll('[data-project-card]:not([hidden])').length;
+          updateCountLabel(visibleCards);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

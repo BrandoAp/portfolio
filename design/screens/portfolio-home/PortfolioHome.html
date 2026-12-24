@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brando Avila — Desarrollador Full-Stack | Automatización con IA &amp; MCP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-navy-base text-ink-primary font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <div class="min-h-screen flex flex-col bg-navy-base">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-navy-base border-b border-outline-subtle">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#inicio" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky rounded-sm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-accent-sky shrink-0">
+            <circle cx="5" cy="6" r="2.25" fill="currentColor" />
+            <circle cx="19" cy="6" r="2.25" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="12" cy="18" r="2.25" fill="currentColor" />
+            <line x1="7" y1="7" x2="17" y2="6" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.6" />
+            <line x1="6" y1="8" x2="11" y2="16" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.6" />
+            <line x1="18" y1="8" x2="13" y2="16" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.6" />
+          </svg>
+          <span class="font-headline text-title-lg text-ink-primary" data-design-text-token="title-lg">Brando Avila</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#acerca" class="font-label text-label-lg text-ink-secondary hover:text-ink-primary transition-colors duration-state-change ease-state-change" data-i18n="nav_about" data-design-text-token="label-lg">Acerca</a>
+          <a href="#servicios" class="font-label text-label-lg text-ink-secondary hover:text-ink-primary transition-colors duration-state-change ease-state-change" data-i18n="nav_services" data-design-text-token="label-lg">Servicios</a>
+          <a href="#proyectos" class="font-label text-label-lg text-ink-secondary hover:text-ink-primary transition-colors duration-state-change ease-state-change" data-i18n="nav_projects" data-design-text-token="label-lg">Proyectos</a>
+          <a href="#experiencia" class="font-label text-label-lg text-ink-secondary hover:text-ink-primary transition-colors duration-state-change ease-state-change" data-i18n="nav_experience" data-design-text-token="label-lg">Experiencia</a>
+          <a href="#contacto" class="font-label text-label-lg text-ink-secondary hover:text-ink-primary transition-colors duration-state-change ease-state-change" data-i18n="nav_contact" data-design-text-token="label-lg">Contacto</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Language Toggle (ES primary / EN secondary) -->
+          <button
+            id="lang-toggle"
+            type="button"
+            aria-label="Cambiar idioma a inglés"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-navy-surface border border-outline text-ink-primary font-label text-label-md hover:border-accent-sky hover:text-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-body-md text-accent-sky" aria-hidden="true">translate</span>
+            <span id="lang-label" data-design-text-token="label-md">ES / EN</span>
+          </button>
+
+          <!-- Mobile Menu Toggle -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Abrir menú de navegación"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-navy-surface border border-outline text-ink-primary hover:border-accent-sky hover:text-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-menu" hidden aria-label="Navegación móvil" class="md:hidden border-t border-outline-subtle bg-dark-surface-container-low px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="#acerca" class="py-2 font-label text-label-lg text-ink-secondary hover:text-ink-primary" data-i18n="nav_about" data-design-text-token="label-lg">Acerca</a>
+        <a href="#servicios" class="py-2 font-label text-label-lg text-ink-secondary hover:text-ink-primary" data-i18n="nav_services" data-design-text-token="label-lg">Servicios</a>
+        <a href="#proyectos" class="py-2 font-label text-label-lg text-ink-secondary hover:text-ink-primary" data-i18n="nav_projects" data-design-text-token="label-lg">Proyectos</a>
+        <a href="#experiencia" class="py-2 font-label text-label-lg text-ink-secondary hover:text-ink-primary" data-i18n="nav_experience" data-design-text-token="label-lg">Experiencia</a>
+        <a href="#contacto" class="py-2 font-label text-label-lg text-ink-secondary hover:text-ink-primary" data-i18n="nav_contact" data-design-text-token="label-lg">Contacto</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Hero Section -->
+      <section id="inicio" class="max-w-6xl mx-auto px-gutter-lg pt-gutter-xl pb-section md:pt-section md:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-sm">
+              <span
+                data-component-id="badge-dot"
+                data-component-type="badge"
+                data-component-variant="dot"
+                role="status"
+                aria-label="Ubicación"
+                class="inline-block w-2 h-2 rounded-full bg-accent-sky"
+              ></span>
+              <span class="font-label text-label-md text-ink-secondary" data-i18n="hero_location" data-design-text-token="label-md">Panamá · Español / English</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h1
+                data-component-id="typography-display"
+                data-component-type="typography"
+                data-component-variant="display"
+                data-design-text-token="display-lg"
+                class="font-display text-display-lg-mobile md:text-display-lg text-ink-primary text-balance"
+              >Brando Avila</h1>
+
+              <p
+                class="font-headline text-headline-md text-accent-sky text-balance"
+                data-i18n="hero_role"
+                data-design-text-token="headline-md"
+              >Desarrollador Full-Stack | Automatización con IA y aplicaciones web</p>
+
+              <p
+                class="font-label text-label-md text-ink-secondary"
+                data-i18n="hero_stack_line"
+                data-design-text-token="label-md"
+              >Python · Django · Vue | Servidores MCP y flujos de trabajo con Claude Code</p>
+            </div>
+
+            <p
+              data-component-id="typography-body"
+              data-component-type="typography"
+              data-component-variant="body"
+              data-design-text-token="body-lg"
+              data-i18n="hero_pitch"
+              class="font-body text-body-lg text-ink-secondary max-w-prose text-pretty"
+            >Construyo aplicaciones web, automatizaciones y herramientas con IA que conectan sistemas y ahorran tiempo a los equipos.</p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a
+                href="mailto:brandoavilasx@gmail.com"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change"
+              >
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+                <span data-i18n="cta_email" data-design-text-token="label-lg">Escribir por correo</span>
+              </a>
+
+              <a
+                href="#proyectos"
+                data-component-id="button-secondary"
+                data-component-type="button"
+                data-component-variant="secondary"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-navy-surface border border-outline text-ink-primary font-label text-label-lg hover:border-accent-sky hover:text-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change"
+              >
+                <span data-i18n="cta_projects" data-design-text-token="label-lg">Ver proyectos</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_downward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Connected-Node Network Motif (LinkedIn Banner Continuity) -->
+          <div class="lg:col-span-5">
+            <div class="p-gutter-lg rounded-md bg-dark-surface-container-low border border-outline-subtle flex flex-col gap-gutter-md">
+              <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de red de nodos conectados representando sistemas e integraciones con IA" class="w-full h-auto">
+                <!-- Connection lines -->
+                <line x1="70" y1="60" x2="180" y2="95" stroke="#B8AB96" stroke-width="1.5" />
+                <line x1="180" y1="95" x2="310" y2="55" stroke="#141413" stroke-width="1.5" stroke-opacity="0.7" />
+                <line x1="180" y1="95" x2="215" y2="175" stroke="#141413" stroke-width="1.5" stroke-opacity="0.7" />
+                <line x1="70" y1="60" x2="95" y2="185" stroke="#B8AB96" stroke-width="1.5" />
+                <line x1="95" y1="185" x2="215" y2="175" stroke="#B8AB96" stroke-width="1.5" />
+                <line x1="215" y1="175" x2="350" y2="195" stroke="#B8AB96" stroke-width="1.5" />
+                <line x1="310" y1="55" x2="350" y2="195" stroke="#B8AB96" stroke-width="1.5" />
+                <line x1="310" y1="55" x2="215" y2="175" stroke="#B8AB96" stroke-width="1.25" stroke-dasharray="4 4" />
+                <line x1="40" y1="125" x2="180" y2="95" stroke="#B8AB96" stroke-width="1.25" stroke-dasharray="4 4" />
+                <line x1="40" y1="125" x2="95" y2="185" stroke="#B8AB96" stroke-width="1.25" />
+
+                <!-- Secondary nodes -->
+                <circle cx="70" cy="60" r="6" fill="#EFE6D8" stroke="#3A3834" stroke-width="1.5" />
+                <circle cx="40" cy="125" r="4.5" fill="#EFE6D8" stroke="#4A463F" stroke-width="1.5" />
+                <circle cx="95" cy="185" r="5.5" fill="#EFE6D8" stroke="#4A463F" stroke-width="1.5" />
+                <circle cx="350" cy="195" r="5.5" fill="#EFE6D8" stroke="#3A3834" stroke-width="1.5" />
+
+                <!-- Primary hub nodes -->
+                <circle cx="180" cy="95" r="10" fill="#262421" stroke="#141413" stroke-width="2" />
+                <circle cx="180" cy="95" r="3.5" fill="#F3EDE4" />
+
+                <circle cx="310" cy="55" r="8" fill="#EFE6D8" stroke="#141413" stroke-width="2" />
+                <circle cx="310" cy="55" r="2.5" fill="#3A3834" />
+
+                <circle cx="215" cy="175" r="8" fill="#EFE6D8" stroke="#141413" stroke-width="2" />
+                <circle cx="215" cy="175" r="2.5" fill="#3A3834" />
+
+                <!-- Subtle coordinate labels -->
+                <text x="196" y="88" fill="#4A463F" font-family="Spline Sans Mono, monospace" font-size="10">MCP</text>
+                <text x="324" y="52" fill="#4A463F" font-family="Spline Sans Mono, monospace" font-size="10">API</text>
+                <text x="230" y="178" fill="#4A463F" font-family="Spline Sans Mono, monospace" font-size="10">ERP</text>
+              </svg>
+
+              <!-- Monochrome Tech Logo Strip -->
+              <div class="pt-gutter-sm border-t border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-1.5 text-ink-secondary" title="Python">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9 2C6.9 2 7.2 4.2 7.2 4.2v2.3h4.8v.7H5.3S2 6.8 2 11.7s2.9 4.8 2.9 4.8h1.7v-2.3s-.1-2.9 2.8-2.9h4.9s2.7 0 2.7-2.6V4.6S17.4 2 11.9 2zm-2.6 1.5c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9zM12.1 22c5 0 4.7-2.2 4.7-2.2v-2.3H12v-.7h6.7s3.3.4 3.3-4.5-2.9-4.8-2.9-4.8h-1.7v2.3s.1 2.9-2.8 2.9H9.7s-2.7 0-2.7 2.6v4.1S6.6 22 12.1 22zm2.6-1.5c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/></svg>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Python</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-ink-secondary" title="Django">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.2 3h2.9v13.4c-1.5.3-2.6.4-3.8.4-3.6 0-5.4-1.6-5.4-4.7 0-3 2-4.9 5-4.9.5 0 .9 0 1.3.1V3zm0 6.5c-.4-.1-.7-.2-1.1-.2-1.5 0-2.4.9-2.4 2.6 0 1.6.8 2.5 2.4 2.5.4 0 .7 0 1.1-.1V9.5zm5.2-2.2h2.9v7.1c0 2.5-.2 3.7-.7 4.7-.5 1-1.3 1.7-2.6 2.3l-2.7-1.3c1.3-.6 1.9-1.1 2.3-1.9.4-.8.5-1.7.5-4V7.3zm0-4.3h2.9v3h-2.9V3z"/></svg>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Django</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-ink-secondary" title="Vue.js">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4h3.9L12 14.5 18.1 4H22L12 21 2 4zm6.4 0h2.8L12 7.4 12.8 4h2.8L12 10.2 8.4 4z"/></svg>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Vue.js</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-ink-secondary" title="Docker">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 6h2.5v2.5H13V6zm-3.5 0H12v2.5H9.5V6zM6 9.5h2.5V12H6V9.5zm3.5 0H12V12H9.5V9.5zm3.5 0h2.5V12H13V9.5zm6.5 1.8c-.6-.4-1.6-.5-2.3-.3-.1-.8-.6-1.5-1.2-2l-.4-.3-.3.4c-.4.6-.5 1.5-.3 2.2-.3.2-.8.3-1.2.3H2.6l-.1.7c-.2 2 .3 4 1.5 5.4 1.3 1.5 3.3 2.3 5.8 2.3 5 0 8.6-2.3 10.2-6.5.8 0 2.1 0 2.8-1.3.1-.1.2-.4.3-.6l-.3-.3c-.3-.2-.8-.4-1.3-.5z"/></svg>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Docker</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-ink-secondary" title="Claude Code & MCP">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><line x1="10.8" y1="7.2" x2="6.2" y2="15.8"/><line x1="13.2" y1="7.2" x2="17.8" y2="15.8"/><line x1="7.5" y1="18" x2="16.5" y2="18"/></svg>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Claude Code · MCP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. Acerca de mí (About) -->
+      <section id="acerca" class="border-t border-outline-subtle bg-dark-surface-container-low">
+        <div class="max-w-6xl mx-auto px-gutter-lg py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <h2
+                data-component-id="typography-headline"
+                data-component-type="typography"
+                data-component-variant="headline"
+                data-design-text-token="headline-lg"
+                data-i18n="about_title"
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-primary text-balance"
+              >Acerca de mí</h2>
+              <p
+                data-component-id="typography-body"
+                data-component-type="typography"
+                data-component-variant="body"
+                data-design-text-token="body-lg"
+                data-i18n="about_summary"
+                class="font-body text-body-lg text-ink-secondary text-pretty"
+              >Desarrollador Full-Stack (Python/Django) que construye aplicaciones web, automatizaciones y herramientas con IA que conectan sistemas y ahorran tiempo a los equipos. Me enfoco en código mantenible y procesos confiables.</p>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <div class="p-gutter-lg rounded-md bg-navy-surface border border-outline-subtle flex flex-col gap-gutter-md">
+                <h3 class="font-title text-title-lg text-ink-primary" data-i18n="about_work_title" data-design-text-token="title-lg">En qué trabajo</h3>
+                <ul class="flex flex-col gap-gutter-sm">
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-body-lg text-accent-sky shrink-0 mt-0.5" aria-hidden="true">hub</span>
+                    <span class="font-body text-body-md text-ink-secondary" data-i18n="about_work_1" data-design-text-token="body-md">Automatización con IA: servidores MCP y flujos de trabajo que conectan datos de negocio con asistentes como Claude.</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-body-lg text-accent-sky shrink-0 mt-0.5" aria-hidden="true">api</span>
+                    <span class="font-body text-body-md text-ink-secondary" data-i18n="about_work_2" data-design-text-token="body-md">APIs REST y servicios backend con Django y Django REST Framework.</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-body-lg text-accent-sky shrink-0 mt-0.5" aria-hidden="true">sync_alt</span>
+                    <span class="font-body text-body-md text-ink-secondary" data-i18n="about_work_3" data-design-text-token="body-md">Integraciones de pagos (Stripe) y sincronización de datos con sistemas ERP como Odoo.</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-body-lg text-accent-sky shrink-0 mt-0.5" aria-hidden="true">settings_suggest</span>
+                    <span class="font-body text-body-md text-ink-secondary" data-i18n="about_work_4" data-design-text-token="body-md">Automatización de flujos operativos y procesos de negocio.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="p-gutter-lg rounded-md bg-navy-base border border-outline-subtle flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-lg text-ink-primary" data-i18n="about_how_title" data-design-text-token="title-lg">Cómo trabajo</h3>
+                <p class="font-body text-body-md text-ink-secondary text-pretty" data-i18n="about_how_body" data-design-text-token="body-md">Uso desarrollo asistido por IA (Claude Code; certificado en Claude Code in Action, Claude 101 e Introduction to Model Context Protocol de Anthropic) para acelerar el análisis de requisitos, la documentación y la entrega, manteniendo revisión técnica y pruebas.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Servicios (Services) -->
+      <section id="servicios" class="border-t border-outline-subtle">
+        <div class="max-w-6xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <h2
+              data-component-id="typography-headline"
+              data-component-type="typography"
+              data-component-variant="headline"
+              data-design-text-token="headline-lg"
+              data-i18n="services_title"
+              class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-primary text-balance"
+            >Servicios</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-navy-surface border border-outline-subtle">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-accent-sky" aria-hidden="true">smart_toy</span>
+                <h3 class="font-title text-title-lg text-ink-primary" data-i18n="srv_1_title" data-design-text-token="title-lg">Automatización con IA</h3>
+              </header>
+              <p class="font-body text-body-md text-ink-secondary text-pretty" data-i18n="srv_1_desc" data-design-text-token="body-md">Procesos repetitivos, generación de documentos y reportes automáticos.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-navy-surface border border-outline-subtle">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-accent-sky" aria-hidden="true">dns</span>
+                <h3 class="font-title text-title-lg text-ink-primary" data-i18n="srv_2_title" data-design-text-token="title-lg">Servidores MCP</h3>
+              </header>
+              <p class="font-body text-body-md text-ink-secondary text-pretty" data-i18n="srv_2_desc" data-design-text-token="body-md">Conectar datos de negocio con asistentes de IA de forma segura (solo lectura cuando es posible).</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-navy-surface border border-outline-subtle">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-accent-sky" aria-hidden="true">web</span>
+                <h3 class="font-title text-title-lg text-ink-primary" data-i18n="srv_3_title" data-design-text-token="title-lg">Aplicaciones web y APIs</h3>
+              </header>
+              <p class="font-body text-body-md text-ink-secondary text-pretty" data-i18n="srv_3_desc" data-design-text-token="body-md">Django, Django REST Framework y Vue.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-navy-surface border border-outline-subtle">
+              <header class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-accent-sky" aria-hidden="true">cable</span>
+                <h3 class="font-title text-title-lg text-ink-primary" data-i18n="srv_4_title" data-design-text-token="title-lg">Integraciones</h3>
+              </header>
+              <p class="font-body text-body-md text-ink-secondary text-pretty" data-i18n="srv_4_desc" data-design-text-token="body-md">Pagos con Stripe, APIs de terceros, ERP y almacenamiento en la nube.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Proyectos (Projects) -->
+      <section id="proyectos" class="border-t border-outline-subtle bg-dark-surface-container-low">
+        <div class="max-w-6xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2
+              data-component-id="typography-headline"
+              data-component-type="typography"
+              data-component-variant="headline"
+              data-design-text-token="headline-lg"
+              data-i18n="projects_title"
+              class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-primary text-balance"
+            >Proyectos</h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-lg">
+
+            <!-- Project 1: odoo-mcp (Featured full-width card) -->
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg p-gutter-lg rounded-md bg-navy-surface border border-outline"
+            >
+              <!-- Demo Screenshot / GIF Slot -->
+              <div class="lg:col-span-5 aspect-video rounded-sm bg-navy-base border border-dashed border-outline flex flex-col items-center justify-center gap-gutter-sm p-gutter-md text-center">
+                <span class="material-symbols-outlined text-headline-lg text-ink-secondary" aria-hidden="true">smart_display</span>
+                <span class="font-label text-label-md text-ink-secondary" data-i18n="demo_slot" data-design-text-token="label-md">Espacio para captura o GIF de demo</span>
+                <span class="font-label text-label-sm text-accent-sky" data-design-text-token="label-sm">odoo-mcp</span>
+              </div>
+
+              <div class="lg:col-span-7 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h3 class="font-headline text-headline-md text-ink-primary" data-design-text-token="headline-md">odoo-mcp</h3>
+                      <p class="font-label text-label-md text-ink-secondary tabular-nums" data-i18n="proj_1_meta" data-design-text-token="label-md">Noviembre 2026 – actualidad · Código abierto</p>
+                    </div>
+                    <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-primary-container border border-accent-blue text-dark-on-primary-container font-label text-label-md">
+                      <span data-i18n="proj_open_source" data-design-text-token="label-md">Open Source</span>
+                    </span>
+                  </header>
+
+                  <p class="font-body text-body-md text-ink-secondary text-pretty" data-i18n="proj_1_desc" data-design-text-token="body-md">
+                    Servidor MCP de solo lectura para Odoo 18, hecho con Python y FastMCP. Permite a un asistente de IA revisar el estado de una instancia de Odoo en lenguaje natural.
+                  </p>
+
+                  <ul class="flex flex-col gap-1.5">
+                    <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                      <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                      <span data-i18n="proj_1_b1" data-design-text-token="body-md">Herramientas que devuelven JSON estructurado con esquemas Pydantic.</span>
+                    </li>
+                    <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                      <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                      <span data-i18n="proj_1_b2" data-design-text-token="body-md">Solo lectura por diseño; usa únicamente módulos estándar de Odoo.</span>
+                    </li>
+                    <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                      <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                      <span data-i18n="proj_1_b3" data-design-text-token="body-md">Pruebas con Odoo simulado (pytest + respx) y tipado estricto con mypy.</span>
+                    </li>
+                    <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                      <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                      <span data-i18n="proj_1_b4" data-design-text-token="body-md">Desarrollado con programación asistida por IA (Claude Code), con skills, hooks y un subagente que revisa la documentación.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <footer class="pt-gutter-md border-t border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Python</span></span>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">FastMCP</span></span>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Pydantic</span></span>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">pytest</span></span>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">respx</span></span>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">mypy</span></span>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Docker</span></span>
+                  </div>
+
+                  <a
+                    href="https://github.com/BrandoAp/odoo-mcp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-component-id="button-with-icon"
+                    data-component-type="button"
+                    data-component-variant="with-icon"
+                    class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-navy-base border border-outline text-ink-primary font-label text-label-lg hover:border-accent-sky hover:text-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change"
+                  >
+                    <span class="material-symbols-outlined text-title-lg text-accent-sky" aria-hidden="true">code</span>
+                    <span data-i18n="view_github" data-design-text-token="label-lg">Ver en GitHub</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Project 2: BookVerse -->
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg p-gutter-lg rounded-md bg-navy-surface border border-outline"
+            >
+              <!-- Demo / GIF Slot -->
+              <div class="lg:col-span-5 flex flex-col">
+                <div class="aspect-video rounded-sm bg-navy-base border border-dashed border-outline flex flex-col items-center justify-center gap-gutter-xs p-gutter-md text-center">
+                  <span class="material-symbols-outlined text-headline-lg text-ink-secondary" aria-hidden="true">smart_display</span>
+                  <span class="font-label text-label-md text-ink-secondary" data-i18n="demo_slot" data-design-text-token="label-md">Espacio para captura o GIF de demo</span>
+                  <span class="font-label text-label-sm text-accent-sky" data-design-text-token="label-sm">BookVerse</span>
+                </div>
+              </div>
+
+              <!-- Details -->
+              <div class="lg:col-span-7 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-title text-title-lg text-ink-primary" data-design-text-token="title-lg">BookVerse</h3>
+                    <p class="font-label text-label-md text-ink-secondary tabular-nums" data-i18n="proj_2_meta" data-design-text-token="label-md">Noviembre – diciembre 2025</p>
+                  </header>
+
+                  <p class="font-body text-body-md text-ink-secondary text-pretty" data-i18n="proj_2_desc" data-design-text-token="body-md">
+                    API REST en Django y Django REST Framework para gestionar libros, autores, usuarios y reseñas. Incluye lógica personalizada mediante Managers, métodos de modelo, serializers específicos y APIViews con endpoints flexibles.
+                  </p>
+                </div>
+
+                <footer class="pt-gutter-md border-t border-outline-subtle flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Python</span></span>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Django</span></span>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">DRF</span></span>
+                  </div>
+
+                  <a
+                    href="https://github.com/BrandoAp/book-verse"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-component-id="button-with-icon"
+                    data-component-type="button"
+                    data-component-variant="with-icon"
+                    class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-navy-base border border-outline text-ink-primary font-label text-label-lg hover:border-accent-sky hover:text-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change"
+                  >
+                    <span class="material-symbols-outlined text-title-lg text-accent-sky" aria-hidden="true">code</span>
+                    <span data-i18n="view_github" data-design-text-token="label-lg">Ver en GitHub</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Experiencia (Experience) -->
+      <section id="experiencia" class="border-t border-outline-subtle">
+        <div class="max-w-6xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+          <h2
+            data-component-id="typography-headline"
+            data-component-type="typography"
+            data-component-variant="headline"
+            data-design-text-token="headline-lg"
+            data-i18n="exp_title"
+            class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-primary text-balance"
+          >Experiencia</h2>
+
+          <div class="flex flex-col gap-gutter-lg">
+
+            <!-- Role 1: Corpus Global -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-navy-surface border border-outline-subtle flex flex-col gap-gutter-md">
+              <header class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-gutter-xs">
+                <div>
+                  <h3 class="font-headline text-headline-md text-ink-primary" data-design-text-token="headline-md">Full Stack Software Developer</h3>
+                  <p class="font-title text-title-lg text-accent-sky" data-design-text-token="title-lg">Corpus Global</p>
+                </div>
+                <p class="font-label text-label-md text-ink-secondary tabular-nums" data-i18n="exp_1_meta" data-design-text-token="label-md">Abril 2026 – actualidad · Jornada completa · Panamá, presencial</p>
+              </header>
+
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                  <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                  <span data-i18n="exp_1_b1" data-design-text-token="body-md">Desarrollo de servidores MCP internos de solo lectura que permiten consultar datos de negocio mediante asistentes de IA, sin reportes manuales.</span>
+                </li>
+                <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                  <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                  <span data-i18n="exp_1_b2" data-design-text-token="body-md">Automatización de la generación de documentos legales y su almacenamiento en la nube con Python y Django: un proceso manual de hasta 3 horas por documento pasó a ser un flujo automatizado.</span>
+                </li>
+                <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                  <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                  <span data-i18n="exp_1_b3" data-design-text-token="body-md">Integración de pagos con Stripe y resolución de problemas de sincronización de datos entre aplicaciones de clientes y sistemas internos.</span>
+                </li>
+                <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                  <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                  <span data-i18n="exp_1_b4" data-design-text-token="body-md">Desarrollo y mantenimiento de servicios backend y herramientas internas con Python, Django y Vue; despliegue en Heroku y Odoo.sh.</span>
+                </li>
+                <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                  <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                  <span data-i18n="exp_1_b5" data-design-text-token="body-md">Desarrollo asistido por IA (Claude Code) para analizar requisitos, documentar soluciones y entregar más rápido, con revisión técnica y pruebas.</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Role 2: Intellisync Technologies Corp. -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-navy-surface border border-outline-subtle flex flex-col gap-gutter-md">
+              <header class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-gutter-xs">
+                <div>
+                  <h3 class="font-headline text-headline-md text-ink-primary" data-design-text-token="headline-md">Backend Software Developer</h3>
+                  <p class="font-title text-title-lg text-accent-sky" data-design-text-token="title-lg">Intellisync Technologies Corp.</p>
+                </div>
+                <p class="font-label text-label-md text-ink-secondary tabular-nums" data-i18n="exp_2_meta" data-design-text-token="label-md">Agosto 2025 – febrero 2026 · Jornada completa · Panamá, presencial</p>
+              </header>
+
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                  <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                  <span data-i18n="exp_2_b1" data-design-text-token="body-md">Chatbots con IA para WhatsApp y agentes de voz con IA para atender llamadas telefónicas, usando n8n.</span>
+                </li>
+                <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                  <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                  <span data-i18n="exp_2_b2" data-design-text-token="body-md">Flujos automatizados con n8n para agilizar procesos de negocio y reducir trabajo manual.</span>
+                </li>
+                <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                  <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                  <span data-i18n="exp_2_b3" data-design-text-token="body-md">Desarrollo y mantenimiento de servicios backend con Python y Django.</span>
+                </li>
+                <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                  <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                  <span data-i18n="exp_2_b4" data-design-text-token="body-md">Construcción y consumo de APIs REST para integrar servicios internos y plataformas de terceros.</span>
+                </li>
+                <li class="font-body text-body-md text-ink-secondary flex items-start gap-2">
+                  <span class="text-accent-sky font-label" aria-hidden="true">·</span>
+                  <span data-i18n="exp_2_b5" data-design-text-token="body-md">Interfaces web responsivas para aplicaciones internas y de clientes.</span>
+                </li>
+              </ul>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Habilidades (Skills) -->
+      <section id="habilidades" class="border-t border-outline-subtle bg-dark-surface-container-low">
+        <div class="max-w-6xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+          <h2
+            data-component-id="typography-headline"
+            data-component-type="typography"
+            data-component-variant="headline"
+            data-design-text-token="headline-lg"
+            data-i18n="skills_title"
+            class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-primary text-balance"
+          >Habilidades</h2>
+
+          <!-- Core Skills Highlighted First -->
+          <div class="p-gutter-lg rounded-md bg-navy-surface border border-accent-blue flex flex-col gap-gutter-md">
+            <h3 class="font-title text-title-lg text-ink-primary" data-i18n="skills_core" data-design-text-token="title-lg">Principales</h3>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1.5 rounded-sm bg-dark-primary-container border border-accent-blue text-dark-on-primary-container font-label text-label-md"><span data-design-text-token="label-md">Python</span></span>
+              <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1.5 rounded-sm bg-dark-primary-container border border-accent-blue text-dark-on-primary-container font-label text-label-md"><span data-design-text-token="label-md">Django REST Framework</span></span>
+              <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1.5 rounded-sm bg-dark-primary-container border border-accent-blue text-dark-on-primary-container font-label text-label-md"><span data-design-text-token="label-md">Django</span></span>
+              <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1.5 rounded-sm bg-dark-primary-container border border-accent-blue text-dark-on-primary-container font-label text-label-md"><span data-design-text-token="label-md">Vue.js</span></span>
+              <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1.5 rounded-sm bg-dark-primary-container border border-accent-blue text-dark-on-primary-container font-label text-label-md"><span data-design-text-token="label-md">Model Context Protocol (MCP)</span></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <div class="p-gutter-lg rounded-md bg-navy-surface border border-outline-subtle flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-ink-primary" data-i18n="skills_ai" data-design-text-token="title-lg">IA y automatización</h3>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Claude Code</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Anthropic Claude</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">FastMCP</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">n8n</span></span>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg rounded-md bg-navy-surface border border-outline-subtle flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-ink-primary" data-i18n="skills_backend" data-design-text-token="title-lg">Backend y bases de datos</h3>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Celery</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">PostgreSQL</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">MySQL</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Microsoft SQL Server</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Node.js</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Express.js</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Java</span></span>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg rounded-md bg-navy-surface border border-outline-subtle flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-ink-primary" data-i18n="skills_frontend" data-design-text-token="title-lg">Frontend</h3>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Vue.js</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">JavaScript</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">HTML5</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">CSS</span></span>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg rounded-md bg-navy-surface border border-outline-subtle flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-ink-primary" data-i18n="skills_integrations" data-design-text-token="title-lg">Integraciones, plataformas y DevOps</h3>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Stripe</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Odoo / Odoo.sh</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Heroku</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Docker</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">CI/CD</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Git</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">GitHub</span></span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-outline text-ink-primary font-label text-label-md"><span data-design-text-token="label-md">Linear</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Formación y Certificaciones (Education & Certifications) -->
+      <section id="certificaciones" class="border-t border-outline-subtle">
+        <div class="max-w-6xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+
+            <!-- Education -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <h2
+                data-component-id="typography-headline"
+                data-component-type="typography"
+                data-component-variant="headline"
+                data-design-text-token="headline-lg"
+                data-i18n="edu_title"
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-primary text-balance"
+              >Formación</h2>
+
+              <div class="flex flex-col gap-gutter-md">
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-navy-surface border border-outline-subtle flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-ink-primary" data-i18n="edu_1_title" data-design-text-token="title-lg">Licenciatura en Desarrollo y Gestión de Software</h3>
+                  <p class="font-body text-body-md text-accent-sky" data-design-text-token="body-md">Universidad Tecnológica de Panamá (UTP)</p>
+                  <p class="font-label text-label-md text-ink-secondary tabular-nums" data-i18n="edu_1_date" data-design-text-token="label-md">Marzo 2023 – diciembre 2027 (en curso)</p>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-navy-surface border border-outline-subtle flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-ink-primary" data-i18n="edu_2_title" data-design-text-token="title-lg">Bachillerato en Tecnología Informática</h3>
+                  <p class="font-body text-body-md text-accent-sky" data-design-text-token="body-md">Instituto Comercial Panamá</p>
+                  <p class="font-label text-label-md text-ink-secondary tabular-nums" data-i18n="edu_2_date" data-design-text-token="label-md">Marzo 2020 – diciembre 2022</p>
+                </article>
+              </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <h2
+                data-component-id="typography-headline"
+                data-component-type="typography"
+                data-component-variant="headline"
+                data-design-text-token="headline-lg"
+                data-i18n="cert_title"
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-primary text-balance"
+              >Certificaciones</h2>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <a href="https://academy.claude.com/verify/8a9361a5912b9ecd1fdd5a353a74273b" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-dark-surface-container-low border border-outline hover:border-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change">
+                  <div class="flex flex-col gap-1">
+                    <h3 class="font-title text-title-lg text-ink-primary" data-design-text-token="title-lg">Claude Academy: Introduction to Model Context Protocol</h3>
+                    <p class="font-label text-label-md text-ink-secondary tabular-nums" data-i18n="cert_1_meta" data-design-text-token="label-md">Anthropic · Diciembre 2026</p>
+                  </div>
+                  <span class="material-symbols-outlined text-title-lg text-accent-sky shrink-0" aria-hidden="true">arrow_outward</span>
+                </a>
+
+                <a href="https://academy.claude.com/verify/2b37055e76687501d5addce2bb52225f" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-dark-surface-container-low border border-outline hover:border-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change">
+                  <div class="flex flex-col gap-1">
+                    <h3 class="font-title text-title-lg text-ink-primary" data-design-text-token="title-lg">Claude Academy: Claude Code in Action</h3>
+                    <p class="font-label text-label-md text-ink-secondary tabular-nums" data-i18n="cert_2_meta" data-design-text-token="label-md">Anthropic · Noviembre 2026</p>
+                  </div>
+                  <span class="material-symbols-outlined text-title-lg text-accent-sky shrink-0" aria-hidden="true">arrow_outward</span>
+                </a>
+
+                <a href="https://academy.claude.com/verify/7ebec815920b9570623ace8f2eabc7971" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-dark-surface-container-low border border-outline hover:border-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change">
+                  <div class="flex flex-col gap-1">
+                    <h3 class="font-title text-title-lg text-ink-primary" data-design-text-token="title-lg">Claude Academy: Claude 101</h3>
+                    <p class="font-label text-label-md text-ink-secondary tabular-nums" data-i18n="cert_3_meta" data-design-text-token="label-md">Anthropic · Noviembre 2026</p>
+                  </div>
+                  <span class="material-symbols-outlined text-title-lg text-accent-sky shrink-0" aria-hidden="true">arrow_outward</span>
+                </a>
+
+                <a href="https://www.udemy.com/certificate/UC-4eaf11e2-02d6-4046-8ab8-991a6e432298/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-dark-surface-container-low border border-outline hover:border-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change">
+                  <div class="flex flex-col gap-1">
+                    <h3 class="font-title text-title-lg text-ink-primary" data-design-text-token="title-lg">Curso Django y Django Rest Framework</h3>
+                    <p class="font-label text-label-md text-ink-secondary tabular-nums" data-i18n="cert_4_meta" data-design-text-token="label-md">Udemy · Diciembre 2025</p>
+                  </div>
+                  <span class="material-symbols-outlined text-title-lg text-accent-sky shrink-0" aria-hidden="true">arrow_outward</span>
+                </a>
+
+                <a href="https://platzi.com/p/brandoavilasx/curso/10728-course/diploma/detalle/" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-dark-surface-container-low border border-outline hover:border-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change">
+                  <div class="flex flex-col gap-1">
+                    <h3 class="font-title text-title-lg text-ink-primary" data-design-text-token="title-lg">Curso de Django Rest Framework</h3>
+                    <p class="font-label text-label-md text-ink-secondary tabular-nums" data-i18n="cert_5_meta" data-design-text-token="label-md">Platzi · Septiembre 2025</p>
+                  </div>
+                  <span class="material-symbols-outlined text-title-lg text-accent-sky shrink-0" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Contacto (Contact) -->
+      <section id="contacto" class="border-t border-outline-subtle bg-dark-surface-container-low">
+        <div class="max-w-6xl mx-auto px-gutter-lg py-section">
+          <div class="p-gutter-lg md:p-gutter-xl rounded-md bg-navy-surface border border-outline flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm max-w-prose">
+              <h2
+                data-component-id="typography-headline"
+                data-component-type="typography"
+                data-component-variant="headline"
+                data-design-text-token="headline-lg"
+                data-i18n="contact_title"
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-ink-primary text-balance"
+              >Contacto</h2>
+              <p
+                class="font-body text-body-lg text-ink-secondary text-pretty"
+                data-i18n="contact_cta"
+                data-design-text-token="body-lg"
+              >¿Tienes un proceso repetitivo que automatizar o una idea de aplicación web? Escríbeme.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a
+                href="mailto:brandoavilasx@gmail.com"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change"
+              >
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+                <span data-design-text-token="label-lg">brandoavilasx@gmail.com</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/brando-avila"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-component-id="button-with-icon"
+                data-component-type="button"
+                data-component-variant="with-icon"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-navy-base border border-outline text-ink-primary font-label text-label-lg hover:border-accent-sky hover:text-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change"
+              >
+                <span class="material-symbols-outlined text-title-lg text-accent-sky" aria-hidden="true">person</span>
+                <span data-design-text-token="label-lg">LinkedIn</span>
+              </a>
+
+              <a
+                href="https://github.com/BrandoAp"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-component-id="button-with-icon"
+                data-component-type="button"
+                data-component-variant="with-icon"
+                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-navy-base border border-outline text-ink-primary font-label text-label-lg hover:border-accent-sky hover:text-accent-sky focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-sky transition-colors duration-state-change ease-state-change"
+              >
+                <span class="material-symbols-outlined text-title-lg text-accent-sky" aria-hidden="true">code</span>
+                <span data-design-text-token="label-lg">GitHub</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-subtle bg-navy-base">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p class="font-label text-label-md text-ink-secondary" data-design-text-token="label-md">Brando Avila · Panamá</p>
+        <p class="font-label text-label-md text-ink-secondary" data-design-text-token="label-md">Python · Django · Vue · MCP</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.setAttribute('hidden', '');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const translations = {
+        es: {
+          nav_about: 'Acerca',
+          nav_services: 'Servicios',
+          nav_projects: 'Proyectos',
+          nav_experience: 'Experiencia',
+          nav_contact: 'Contacto',
+          hero_location: 'Panamá · Español / English',
+          hero_role: 'Desarrollador Full-Stack | Automatización con IA y aplicaciones web',
+          hero_stack_line: 'Python · Django · Vue | Servidores MCP y flujos de trabajo con Claude Code',
+          hero_pitch: 'Construyo aplicaciones web, automatizaciones y herramientas con IA que conectan sistemas y ahorran tiempo a los equipos.',
+          cta_email: 'Escribir por correo',
+          cta_projects: 'Ver proyectos',
+          about_title: 'Acerca de mí',
+          about_summary: 'Desarrollador Full-Stack (Python/Django) que construye aplicaciones web, automatizaciones y herramientas con IA que conectan sistemas y ahorran tiempo a los equipos. Me enfoco en código mantenible y procesos confiables.',
+          about_work_title: 'En qué trabajo',
+          about_work_1: 'Automatización con IA: servidores MCP y flujos de trabajo que conectan datos de negocio con asistentes como Claude.',
+          about_work_2: 'APIs REST y servicios backend con Django y Django REST Framework.',
+          about_work_3: 'Integraciones de pagos (Stripe) y sincronización de datos con sistemas ERP como Odoo.',
+          about_work_4: 'Automatización de flujos operativos y procesos de negocio.',
+          about_how_title: 'Cómo trabajo',
+          about_how_body: 'Uso desarrollo asistido por IA (Claude Code; certificado en Claude Code in Action, Claude 101 e Introduction to Model Context Protocol de Anthropic) para acelerar el análisis de requisitos, la documentación y la entrega, manteniendo revisión técnica y pruebas.',
+          services_title: 'Servicios',
+          srv_1_title: 'Automatización con IA',
+          srv_1_desc: 'Procesos repetitivos, generación de documentos y reportes automáticos.',
+          srv_2_title: 'Servidores MCP',
+          srv_2_desc: 'Conectar datos de negocio con asistentes de IA de forma segura (solo lectura cuando es posible).',
+          srv_3_title: 'Aplicaciones web y APIs',
+          srv_3_desc: 'Django, Django REST Framework y Vue.',
+          srv_4_title: 'Integraciones',
+          srv_4_desc: 'Pagos con Stripe, APIs de terceros, ERP y almacenamiento en la nube.',
+          projects_title: 'Proyectos',
+          demo_slot: 'Espacio para captura o GIF de demo',
+          proj_1_meta: 'Noviembre 2026 – actualidad · Código abierto',
+          proj_open_source: 'Open Source',
+          proj_1_desc: 'Servidor MCP de solo lectura para Odoo 18, hecho con Python y FastMCP. Permite a un asistente de IA revisar el estado de una instancia de Odoo en lenguaje natural.',
+          proj_1_b1: 'Herramientas que devuelven JSON estructurado con esquemas Pydantic.',
+          proj_1_b2: 'Solo lectura por diseño; usa únicamente módulos estándar de Odoo.',
+          proj_1_b3: 'Pruebas con Odoo simulado (pytest + respx) y tipado estricto con mypy.',
+          proj_1_b4: 'Desarrollado con programación asistida por IA (Claude Code), con skills, hooks y un subagente que revisa la documentación.',
+          proj_2_meta: 'Noviembre – diciembre 2025',
+          proj_2_desc: 'API REST en Django y Django REST Framework para gestionar libros, autores, usuarios y reseñas. Incluye lógica personalizada mediante Managers, métodos de modelo, serializers específicos y APIViews con endpoints flexibles.',
+          view_github: 'Ver en GitHub',
+          exp_title: 'Experiencia',
+          exp_1_meta: 'Abril 2026 – actualidad · Jornada completa · Panamá, presencial',
+          exp_1_b1: 'Desarrollo de servidores MCP internos de solo lectura que permiten consultar datos de negocio mediante asistentes de IA, sin reportes manuales.',
+          exp_1_b2: 'Automatización de la generación de documentos legales y su almacenamiento en la nube con Python y Django: un proceso manual de hasta 3 horas por documento pasó a ser un flujo automatizado.',
+          exp_1_b3: 'Integración de pagos con Stripe y resolución de problemas de sincronización de datos entre aplicaciones de clientes y sistemas internos.',
+          exp_1_b4: 'Desarrollo y mantenimiento de servicios backend y herramientas internas con Python, Django y Vue; despliegue en Heroku y Odoo.sh.',
+          exp_1_b5: 'Desarrollo asistido por IA (Claude Code) para analizar requisitos, documentar soluciones y entregar más rápido, con revisión técnica y pruebas.',
+          exp_2_meta: 'Agosto 2025 – febrero 2026 · Jornada completa · Panamá, presencial',
+          exp_2_b1: 'Chatbots con IA para WhatsApp y agentes de voz con IA para atender llamadas telefónicas, usando n8n.',
+          exp_2_b2: 'Flujos automatizados con n8n para agilizar procesos de negocio y reducir trabajo manual.',
+          exp_2_b3: 'Desarrollo y mantenimiento de servicios backend con Python y Django.',
+          exp_2_b4: 'Construcción y consumo de APIs REST para integrar servicios internos y plataformas de terceros.',
+          exp_2_b5: 'Interfaces web responsivas para aplicaciones internas y de clientes.',
+          skills_title: 'Habilidades',
+          skills_core: 'Principales',
+          skills_ai: 'IA y automatización',
+          skills_backend: 'Backend y bases de datos',
+          skills_frontend: 'Frontend',
+          skills_integrations: 'Integraciones, plataformas y DevOps',
+          edu_title: 'Formación',
+          edu_1_title: 'Licenciatura en Desarrollo y Gestión de Software',
+          edu_1_date: 'Marzo 2023 – diciembre 2027 (en curso)',
+          edu_2_title: 'Bachillerato en Tecnología Informática',
+          edu_2_date: 'Marzo 2020 – diciembre 2022',
+          cert_title: 'Certificaciones',
+          cert_1_meta: 'Anthropic · Diciembre 2026',
+          cert_2_meta: 'Anthropic · Noviembre 2026',
+          cert_3_meta: 'Anthropic · Noviembre 2026',
+          cert_4_meta: 'Udemy · Diciembre 2025',
+          cert_5_meta: 'Platzi · Septiembre 2025',
+          contact_title: 'Contacto',
+          contact_cta: '¿Tienes un proceso repetitivo que automatizar o una idea de aplicación web? Escríbeme.'
+        },
+        en: {
+          nav_about: 'About',
+          nav_services: 'Services',
+          nav_projects: 'Projects',
+          nav_experience: 'Experience',
+          nav_contact: 'Contact',
+          hero_location: 'Panama · Español / English',
+          hero_role: 'Full-Stack Developer | AI Automation & Web Apps',
+          hero_stack_line: 'Python · Django · Vue | Building MCP servers and AI-assisted workflows with Claude Code',
+          hero_pitch: 'I build web apps, automations and AI-powered tools that connect systems and save teams time.',
+          cta_email: 'Email me',
+          cta_projects: 'View projects',
+          about_title: 'About me',
+          about_summary: 'Full-Stack developer (Python/Django) building web apps, automations and AI-powered tools that connect systems and save teams time. I focus on maintainable code and reliable processes.',
+          about_work_title: 'What I work on',
+          about_work_1: 'AI automation: MCP servers and workflows that connect business data to assistants like Claude.',
+          about_work_2: 'REST APIs and backend services with Django and Django REST Framework.',
+          about_work_3: 'Payment integrations (Stripe) and data sync with ERP systems such as Odoo.',
+          about_work_4: 'Automation of operational workflows and business processes.',
+          about_how_title: 'How I work',
+          about_how_body: 'I use AI-assisted development (Claude Code; certified in Claude Code in Action, Claude 101 and Introduction to Model Context Protocol by Anthropic) to speed up requirements analysis, documentation and delivery, while keeping technical review and testing.',
+          services_title: 'Services',
+          srv_1_title: 'AI Automation',
+          srv_1_desc: 'Repetitive workflows, document generation, and automated reporting.',
+          srv_2_title: 'MCP Servers',
+          srv_2_desc: 'Securely connecting business data to AI assistants (read-only by design whenever possible).',
+          srv_3_title: 'Web Apps & APIs',
+          srv_3_desc: 'Django, Django REST Framework, and Vue.',
+          srv_4_title: 'Integrations',
+          srv_4_desc: 'Stripe payments, third-party APIs, ERP sync, and cloud storage.',
+          projects_title: 'Projects',
+          demo_slot: 'Space for demo screenshot or GIF',
+          proj_1_meta: 'November 2026 – present · Open source',
+          proj_open_source: 'Open Source',
+          proj_1_desc: 'Read-only MCP server for Odoo 18 built with Python and FastMCP. Lets an AI assistant inspect an Odoo instance in natural language.',
+          proj_1_b1: 'Tools returning structured JSON validated with Pydantic schemas.',
+          proj_1_b2: 'Read-only by design; uses only standard Odoo modules.',
+          proj_1_b3: 'Tested with mocked Odoo (pytest + respx) and strict mypy typing.',
+          proj_1_b4: 'Built using AI-assisted development (Claude Code) with skills, hooks, and a documentation-review subagent.',
+          proj_2_meta: 'November – December 2025',
+          proj_2_desc: 'REST API in Django and Django REST Framework to manage books, authors, users, and reviews with custom Managers, model methods, serializers, and flexible APIViews.',
+          view_github: 'View on GitHub',
+          exp_title: 'Experience',
+          exp_1_meta: 'April 2026 – present · Full-time · Panama, on-site',
+          exp_1_b1: 'Built internal read-only MCP servers enabling AI assistants to query business data without manual reporting.',
+          exp_1_b2: 'Automated legal document generation and cloud storage with Python and Django, turning a manual process of up to 3 hours per document into an automated workflow.',
+          exp_1_b3: 'Implemented Stripe payment integrations and resolved data sync issues between client applications and internal systems.',
+          exp_1_b4: 'Developed and maintained backend services and internal tools with Python, Django, and Vue; deployed on Heroku and Odoo.sh.',
+          exp_1_b5: 'Applied AI-assisted development (Claude Code) to analyze requirements, document solutions, and ship faster with technical review and testing.',
+          exp_2_meta: 'August 2025 – February 2026 · Full-time · Panama, on-site',
+          exp_2_b1: 'Built AI WhatsApp chatbots and AI voice agents for phone call handling using n8n.',
+          exp_2_b2: 'Designed automated n8n workflows to streamline business processes and reduce manual work.',
+          exp_2_b3: 'Developed and maintained backend services with Python and Django.',
+          exp_2_b4: 'Built and consumed REST APIs to integrate internal services and third-party platforms.',
+          exp_2_b5: 'Created responsive web interfaces for internal and client-facing applications.',
+          skills_title: 'Skills',
+          skills_core: 'Core',
+          skills_ai: 'AI & Automation',
+          skills_backend: 'Backend & Databases',
+          skills_frontend: 'Frontend',
+          skills_integrations: 'Integrations, Platforms & DevOps',
+          edu_title: 'Education',
+          edu_1_title: 'B.S. in Software Development and Management',
+          edu_1_date: 'March 2023 – December 2027 (in progress)',
+          edu_2_title: 'High School Diploma in Information Technology',
+          edu_2_date: 'March 2020 – December 2022',
+          cert_title: 'Certifications',
+          cert_1_meta: 'Anthropic · December 2026',
+          cert_2_meta: 'Anthropic · November 2026',
+          cert_3_meta: 'Anthropic · November 2026',
+          cert_4_meta: 'Udemy · December 2025',
+          cert_5_meta: 'Platzi · September 2025',
+          contact_title: 'Contact',
+          contact_cta: 'Have a repetitive process to automate or a web app idea? Write to me.'
+        }
+      };
+
+      let currentLang = 'es';
+      const langToggle = document.getElementById('lang-toggle');
+      const langLabel = document.getElementById('lang-label');
+
+      if (langToggle) {
+        langToggle.addEventListener('click', function () {
+          currentLang = currentLang === 'es' ? 'en' : 'es';
+          document.documentElement.lang = currentLang;
+          if (langLabel) {
+            langLabel.textContent = currentLang === 'es' ? 'ES / EN' : 'EN / ES';
+          }
+          const dict = translations[currentLang];
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key]) {
+              el.textContent = dict[key];
+            }
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
