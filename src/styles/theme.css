@@ -1,0 +1,101 @@
+/*
+ * Tokens de diseño. Cada variable genera su clase de Tailwind:
+ * --color-ink-primary → text-ink-primary, --spacing-gutter-md → p-gutter-md, etc.
+ */
+@theme {
+  /* Superficies */
+  --color-navy-base: #efe6d8;
+  --color-navy-surface: #e5d9c7;
+  --color-dark-surface: #efe6d8;
+  --color-dark-surface-container-low: #f6f0e6;
+  --color-dark-surface-container: #e5d9c7;
+  --color-dark-surface-container-high: #dacbb5;
+
+  /* Texto */
+  --color-ink-primary: #141413;
+  --color-ink-secondary: #4a463f;
+
+  /* Acentos */
+  --color-accent-blue: #141413;
+  --color-accent-sky: #3a3834;
+  --color-dark-primary: #141413;
+  --color-dark-on-primary: #f6f0e6;
+  --color-dark-primary-container: #262421;
+  --color-dark-on-primary-container: #f3ede4;
+
+  /* Bordes */
+  --color-outline: #b8ab96;
+  --color-outline-subtle: #d1c4b0;
+
+  /* Diagramas */
+  --color-diagram-line: #9e917c;
+  --color-diagram-detail: #d8c7ae;
+
+  /* Radios */
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Espaciado */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+
+  /* Tipografía */
+  --font-display: 'Inter Variable', sans-serif;
+  --font-headline: 'Inter Variable', sans-serif;
+  --font-title: 'Inter Variable', sans-serif;
+  --font-body: 'Inter Variable', sans-serif;
+  --font-label: 'Spline Sans Mono', monospace;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 56px;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.4px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 700;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-md--font-weight: 600;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--letter-spacing: -0.1px;
+  --text-title-lg--font-weight: 600;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 500;
+
+  /* Movimiento */
+  --transition-duration-state-change: 120ms;
+  --ease-state-change: ease-out;
+}

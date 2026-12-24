@@ -1,0 +1,33 @@
+@import 'tailwindcss' source('..');
+@import '@fontsource-variable/inter';
+@import '@fontsource/spline-sans-mono/500.css';
+@import '@fontsource/spline-sans-mono/600.css';
+@import './theme.css';
+
+/* Anillo de foco común a todos los controles. */
+@utility focus-ring {
+  @apply focus-visible:ring-2 focus-visible:ring-accent-sky focus-visible:outline-none;
+}
+
+@utility transition-state {
+  @apply transition-colors duration-state-change ease-state-change;
+}
+
+@layer base {
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
