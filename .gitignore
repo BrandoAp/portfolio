@@ -26,8 +26,6 @@ coverage
 
 *.tsbuildinfo
 
-.turbo
-
 .eslintcache
 
 # Cypress
