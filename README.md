@@ -4,7 +4,8 @@ Sitio personal en español e inglés, hecho con Vue 3, Vite, TypeScript y Tailwi
 
 ## Comandos
 
-Requiere Node.js 22.18 o superior.
+Requiere Node.js 26, la versión que usa Vercel. Se define en `engines.node` de `package.json` y
+GitHub Actions la lee de ahí.
 
 | Comando             | Qué hace                                      |
 | ------------------- | --------------------------------------------- |
