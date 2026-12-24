@@ -17,7 +17,7 @@ export const certifications: readonly Certification[] = [
     title: 'Claude Academy: Claude 101',
     issuer: 'Anthropic',
     date: { es: 'Noviembre 2026', en: 'November 2026' },
-    url: 'https://academy.claude.com/badges/e3935209-7535-4189-8d6a-0f7bd90d2536',
+    url: 'https://academy.claude.com/verify/7ebec815920b570623ace8f2eabc7971',
   },
   {
     title: 'Curso Django y Django Rest Framework',
