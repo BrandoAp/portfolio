@@ -15,6 +15,7 @@ Requiere Node.js 22.18 o superior.
 | `npm run test:unit` | Pruebas                                       |
 | `npm run lint`      | Revisa y corrige el código                    |
 | `npm run format`    | Da formato con Prettier                       |
+| `npm run check`     | Las mismas comprobaciones que Vercel CI       |
 
 ## Estructura
 
@@ -114,3 +115,7 @@ responden con `404.html`. No hacen falta variables de entorno.
 2. Deja los valores detectados y pulsa **Deploy**.
 
 Desde entonces, cada push a `main` publica el sitio y cada pull request genera una vista previa.
+
+**Vercel CI** ejecuta en cada push las tareas con la etiqueta `ci` de `turbo.json`: pruebas, tipos,
+lint y formato. Solo revisan, no modifican archivos. El build no está incluido porque Vercel ya lo
+hace al desplegar.
