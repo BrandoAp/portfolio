@@ -84,14 +84,16 @@ si falta uno, o falta un campo obligatorio, `npm run build` lo señala.
    ```
 
 3. Colócalo en la página, dentro de `src/views/`.
-4. Si va en el menú, añade su entrada en `src/config/navigation.ts`.
+4. Si va en el menú, añade su texto a `nav.links` en `src/i18n/` y su entrada en
+   `src/config/navigation.ts`.
 
 ## Cómo agregar una página
 
 1. Crea la vista en `src/views/`.
 2. Añade su nombre a `RouteName` y su ruta a `pages` en `src/router/routes.ts`.
 3. Añade su título y descripción a `pages` en `src/i18n/es.ts` y `en.ts`.
-4. Si va en el menú, añádela a `src/config/navigation.ts`.
+4. Si va en el menú, añade su texto a `nav.links` en `src/i18n/` y su entrada en
+   `src/config/navigation.ts`.
 
 El HTML estático y el sitemap se generan solos a partir de `pages`.
 

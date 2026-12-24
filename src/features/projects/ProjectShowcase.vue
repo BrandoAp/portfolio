@@ -18,7 +18,7 @@ const openProject = shallowRef<Project>()
   <section
     class="mx-auto flex max-w-6xl flex-col gap-gutter-lg px-gutter-lg pt-gutter-xl pb-section"
   >
-    <PageIntro :title="t.projects.title" :current="t.nav.projects">
+    <PageIntro :title="t.projects.title" :current="t.nav.links.projects">
       <p class="font-body text-body-lg text-pretty text-ink-secondary">{{ t.projects.subtitle }}</p>
     </PageIntro>
 

@@ -6,8 +6,9 @@ const HEADER_OFFSET = 72
 
 export function createAppRouter(
   history: RouterHistory = createWebHistory(import.meta.env.BASE_URL),
+  loadPage: (url: string) => void = (url) => window.location.assign(url),
 ) {
-  return createRouter({
+  const router = createRouter({
     history,
     routes,
     scrollBehavior(to, from, savedPosition) {
@@ -24,4 +25,13 @@ export function createAppRouter(
       }
     },
   })
+
+  // Tras publicar una versión nueva, los archivos de la anterior ya no existen y una pestaña abierta
+  // no puede cargar otras páginas: se piden enteras al servidor. En la primera carga no se
+  // reintenta, para no recargar en bucle; queda visible el HTML estático.
+  router.onError((_error, to, from) => {
+    if (from.matched.length > 0) loadPage(to.fullPath)
+  })
+
+  return router
 }

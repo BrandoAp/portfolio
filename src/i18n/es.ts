@@ -6,11 +6,14 @@ export const es = {
     openMenu: 'Abrir menú de navegación',
     closeMenu: 'Cerrar menú de navegación',
     breadcrumb: 'Ruta de navegación',
-    home: 'Inicio',
-    about: 'Acerca y Experiencia',
-    projects: 'Proyectos',
-    services: 'Servicios',
-    contact: 'Contacto',
+    /** Enlaces del menú: cada clave se puede usar en config/navigation.ts. */
+    links: {
+      home: 'Inicio',
+      about: 'Acerca y Experiencia',
+      projects: 'Proyectos',
+      services: 'Servicios',
+      contact: 'Contacto',
+    },
   },
   /** Título y descripción de cada página, para la pestaña y los buscadores. */
   pages: {

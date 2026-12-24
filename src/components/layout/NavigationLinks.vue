@@ -23,6 +23,6 @@ const isActive = ({ to }: NavigationItem) =>
     :class="isActive(item) ? 'text-accent-sky' : 'text-ink-secondary hover:text-ink-primary'"
     @click="emit('navigate')"
   >
-    {{ t.nav[item.label] }}
+    {{ t.nav.links[item.label] }}
   </RouterLink>
 </template>

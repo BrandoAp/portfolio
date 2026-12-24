@@ -7,11 +7,13 @@ export const en: Messages = {
     openMenu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
     breadcrumb: 'Breadcrumb',
-    home: 'Home',
-    about: 'About & Experience',
-    projects: 'Projects',
-    services: 'Services',
-    contact: 'Contact',
+    links: {
+      home: 'Home',
+      about: 'About & Experience',
+      projects: 'Projects',
+      services: 'Services',
+      contact: 'Contact',
+    },
   },
   pages: {
     home: {

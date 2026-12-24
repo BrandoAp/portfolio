@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { projects } from '@/content/projects'
+import { projects } from './projects.fixture'
 import { useProjectFilter } from './useProjectFilter'
 
 describe('useProjectFilter', () => {
@@ -12,6 +12,6 @@ describe('useProjectFilter', () => {
   it('muestra solo los proyectos de la categoría elegida', () => {
     const { selected, visibleProjects } = useProjectFilter(projects)
     selected.value = 'mcp'
-    expect(visibleProjects.value.map((project) => project.id)).toEqual(['odoo-mcp'])
+    expect(visibleProjects.value.map((project) => project.id)).toEqual(['mcp-project'])
   })
 })

@@ -1,6 +1,9 @@
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils'
-import { beforeAll, describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it, vi } from 'vitest'
 import ProjectShowcase from './ProjectShowcase.vue'
+
+// Con datos propios, añadir proyectos reales no afecta a estas pruebas.
+vi.mock('@/content/projects', () => import('./projects.fixture'))
 
 const mountShowcase = () =>
   mount(ProjectShowcase, { global: { stubs: { RouterLink: RouterLinkStub } } })
@@ -47,7 +50,7 @@ describe('ProjectShowcase', () => {
     await buttonWithText(wrapper, 'Vista rápida').trigger('click')
     await flushPromises()
     expect(dialog.element.open).toBe(true)
-    expect(dialog.get('h2').text()).toBe('odoo-mcp')
+    expect(dialog.get('h2').text()).toBe('Proyecto MCP')
 
     await dialog.get('button').trigger('click')
     expect(dialog.element.open).toBe(false)
