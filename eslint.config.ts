@@ -26,6 +26,20 @@ export default defineConfigWithVueTs(
     files: ['src/**/*.spec.ts'],
   },
 
+  // Todo texto visible sale de i18n/ o content/. Solo se admiten nombres propios, siglas y signos.
+  {
+    name: 'app/translated-text',
+    files: ['src/**/*.vue'],
+    rules: {
+      'vue/no-bare-strings-in-template': [
+        'error',
+        {
+          allowlist: ['GitHub', 'LinkedIn', 'Claude Code', 'MCP', 'API', 'ERP', '·', '/', '|'],
+        },
+      ],
+    },
+  },
+
   // Las piezas genéricas no dependen del contenido ni de las funcionalidades.
   {
     name: 'app/ui-boundaries',

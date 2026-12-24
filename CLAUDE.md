@@ -12,7 +12,9 @@ npx vitest run                                # todas las pruebas, una vez (test
 npx vitest run src/i18n/useI18n.spec.ts       # un solo archivo
 npm run type-check
 npm run lint                                  # oxlint + eslint; modifica archivos (--fix)
-npm run format                                # prettier sobre src/
+npm run format                                # prettier sobre todo el proyecto
+npm run check:i18n                            # traducciones completas
+npm run check:seo                             # SEO del HTML publicado; requiere build
 npm run build                                 # type-check + build + HTML estático
 ```
 
@@ -26,8 +28,8 @@ Antes de dar un cambio por terminado: pruebas, `lint` y `build` sin errores.
 - **`content/` y `i18n/` son distintos:** los datos (proyectos, empleos, perfil) van en `content/`
   como `Localized` (`{ es, en }`) y se leen con `localize()`. Los textos de interfaz van en
   `i18n/es.ts` y `en.ts` y se leen con `t`. `es.ts` define el tipo que `en.ts` debe cumplir.
-- **Nada de texto visible fijo en los componentes**, incluidos `aria-label` y `alt`. Excepción:
-  nombres propios (GitHub, Claude Code).
+- **Nada de texto visible fijo en los componentes**, incluidos `aria-label` y `alt` (ESLint lo
+  comprueba). Excepción: nombres propios (GitHub, Claude Code), en la lista de `eslint.config.ts`.
 - **`useI18n()`** es un composable propio con estado compartido, no la librería `vue-i18n`.
 - **HTML estático:** el build genera cada página con `scripts/prerender.mjs` y `entry-server.ts`. Los
   componentes se ejecutan también en Node: nada de `window` ni `document` durante el `setup`.

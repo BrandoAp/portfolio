@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Un push nuevo cancela la ejecución anterior del mismo pull request.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      # Así se ven todos los problemas a la vez, no solo el primero.
+      fail-fast: false
+      matrix:
+        include:
+          - name: Formato y ESLint
+            run: npm run check:format && npm run check:lint
+          - name: Traducciones
+            run: npm run check:i18n
+          - name: SEO
+            run: npm run build && npm run check:seo
+          - name: Pruebas
+            run: npm test
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: ${{ matrix.run }}
