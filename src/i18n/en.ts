@@ -13,6 +13,27 @@ export const en: Messages = {
     services: 'Services',
     contact: 'Contact',
   },
+  pages: {
+    home: {
+      title: 'Full-Stack Developer in Panama',
+      description:
+        'Full-Stack Developer in Panama. I build web apps, automations and AI-powered tools that connect systems and save teams time.',
+    },
+    about: {
+      title: 'About & Experience',
+      description:
+        'Experience, education and certifications of Brando Avila, Full-Stack Developer in Panama: Python, Django, REST APIs and AI automation.',
+    },
+    projects: {
+      title: 'Projects',
+      description:
+        'Open-source projects by Brando Avila: MCP servers, REST APIs and backend services, with their technologies and GitHub repositories.',
+    },
+    notFound: {
+      title: 'Page not found',
+      description: 'This address does not exist or has changed. Go back home to keep browsing.',
+    },
+  },
   language: { label: 'EN / ES', switch: 'Switch language to Spanish' },
   hero: {
     email: 'Email me',
