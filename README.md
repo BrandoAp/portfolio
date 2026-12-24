@@ -90,7 +90,12 @@ si falta uno, o falta un campo obligatorio, `npm run build` lo señala.
 2. Añade su nombre a `RouteName` y su ruta en `src/router/routes.ts`.
 3. Si va en el menú, añádela a `src/config/navigation.ts`.
 
-## Publicación
+## Publicación en Vercel
 
-Es una aplicación de una sola página: el hosting debe responder con `index.html` en
-cualquier ruta, para que `/proyectos` funcione al abrirla directamente.
+`vercel.json` ya define la compilación, la caché y la redirección de rutas a `index.html`, para que
+`/proyectos` funcione al abrirla directamente. No hacen falta variables de entorno.
+
+1. En [vercel.com/new](https://vercel.com/new), importa el repositorio de GitHub.
+2. Deja los valores detectados y pulsa **Deploy**.
+
+Desde entonces, cada push a `main` publica el sitio y cada pull request genera una vista previa.
